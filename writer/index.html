@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผู้ช่วยนักเขียน — Writer's Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Trirong:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --paper:#fffdf8; --ink:#2b2622; --muted:#7a6f63; --line:#e4dacb;
+  --accent:#8a3b2e; --accent2:#c46a3c; --ok:#2f7d4f; --warn:#b7791f; --err:#b83232; --info:#3b6ea5;
+  --shadow:0 2px 10px rgba(60,40,20,.08);
+}
+body.dark{
+  --bg:#1d1b19; --paper:#26231f; --ink:#ece4d8; --muted:#a89c8d; --line:#3b3631;
+  --accent:#e08a6b; --accent2:#e0a56b; --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-family:'Trirong',serif;font-size:20px;margin:0;color:var(--accent);white-space:nowrap}
+header .proj{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}
+header select{max-width:260px}
+nav{display:flex;gap:4px;padding:8px 18px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:53px;z-index:4}
+nav button{border:none;background:none;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:600}
+nav button.active{background:var(--accent);color:#fff}
+nav button:hover:not(.active){background:var(--line)}
+main{max-width:1250px;margin:0 auto;padding:18px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:18px;font-family:'Trirong',serif}
+.card h3{margin:12px 0 6px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.side{grid-template-columns:240px 1fr 280px}
+@media(max-width:1000px){.side{grid-template-columns:1fr}.g2,.g3{grid-template-columns:1fr}}
+input[type=text],input[type=number],input[type=password],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+textarea{resize:vertical;line-height:1.7}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0 3px;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.ai{background:linear-gradient(135deg,#6b4fa0,#a0527a);color:#fff;border:none}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btn.danger{color:var(--err)}
+.muted{color:var(--muted);font-size:13px}
+#editor{width:100%;min-height:62vh;font-family:'Sarabun',sans-serif;font-size:var(--edfs,18px);line-height:1.9;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+body.focus header,body.focus nav,body.focus .ed-left,body.focus .ed-right{display:none}
+body.focus .side{grid-template-columns:1fr}
+body.focus #editor{min-height:88vh;max-width:820px;margin:0 auto;display:block}
+.chlist{list-style:none;margin:0;padding:0}
+.chlist li{padding:7px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.chlist li.active{background:var(--accent);color:#fff}
+.chlist li:hover:not(.active){background:var(--line)}
+.chlist li .wc{font-size:12px;opacity:.75}
+.stat{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.stat b{font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.chip{display:inline-block;background:var(--line);border-radius:12px;padding:1px 9px;font-size:12px;margin:2px}
+.slot{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.slot .k{width:120px;flex:none;color:var(--muted);font-weight:600;font-size:14px}
+.slot .v{flex:1}
+.slot .lock{cursor:pointer;border:none;background:none;font-size:16px;opacity:.5}
+.slot .lock.on{opacity:1}
+.idea{border-left:4px solid var(--accent2);padding:8px 12px;margin:8px 0;background:var(--bg);border-radius:0 8px 8px 0;white-space:pre-wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ccard{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);cursor:pointer}
+.ccard:hover{border-color:var(--accent)}
+.ccard .nm{font-weight:700;font-size:17px}
+.beat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.beat .bh{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.beat .pct{font-size:12px;color:var(--muted);font-weight:400}
+.beat .hint{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.timeline{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0 14px;border:1px solid var(--line)}
+.timeline div{flex:1;font-size:11px;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;white-space:nowrap}
+.proof-view{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:60vh;overflow:auto;line-height:1.9;font-size:17px}
+mark{border-radius:3px;padding:0 1px;cursor:pointer}
+mark.error{background:rgba(184,50,50,.22);border-bottom:2px solid var(--err);color:inherit}
+mark.warning{background:rgba(183,121,31,.22);border-bottom:2px solid var(--warn);color:inherit}
+mark.info{background:rgba(59,110,165,.18);border-bottom:2px dotted var(--info);color:inherit}
+mark.flash{outline:2px solid var(--accent)}
+.issue{display:flex;gap:8px;align-items:flex-start;padding:8px;border-bottom:1px solid var(--line);font-size:14px}
+.issue .lv{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.lv.error{background:var(--err)}.lv.warning{background:var(--warn)}.lv.info{background:var(--info)}
+.issue code{background:var(--line);padding:0 5px;border-radius:4px;font-family:inherit}
+.issues{max-height:60vh;overflow:auto}
+.ai-out{white-space:pre-wrap;background:var(--bg);border:1px dashed #a0527a;border-radius:10px;padding:12px;min-height:40px;margin-top:10px;display:none}
+.ai-out.show{display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.toast.show{opacity:.95}
+.freq span{display:inline-block;margin:2px 4px 2px 0;font-size:13px;background:var(--line);padding:1px 8px;border-radius:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--paper);border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.scene{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.scene .num{font-weight:700;color:var(--accent);width:28px;flex:none;padding-top:6px}
+.scene .body{flex:1}
+.scene .ctl{display:flex;flex-direction:column;gap:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✒️ ผู้ช่วยนักเขียน</h1>
+  <div class="proj">
+    <select id="projSel" title="เลือกเรื่อง"></select>
+    <button class="btn sm" id="newProj">+ เรื่องใหม่</button>
+    <button class="btn sm" id="renProj">แก้ไขข้อมูลเรื่อง</button>
+  </div>
+  <button class="btn sm" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌓</button>
+</header>
+<nav id="nav">
+  <button data-tab="write" class="active">📝 เขียน &amp; นับคำ</button>
+  <button data-tab="ideas">💡 โยนไอเดีย</button>
+  <button data-tab="chars">👤 ตัวละคร</button>
+  <button data-tab="plot">🗺️ พล็อต</button>
+  <button data-tab="proof">🔍 ตรวจคำ &amp; วรรคตอน</button>
+  <button data-tab="settings">⚙️ ตั้งค่า &amp; สำรองข้อมูล</button>
+</nav>
+
+<main>
+<!-- ============ WRITE ============ -->
+<section class="tab active" id="tab-write">
+  <div class="grid side">
+    <div class="ed-left">
+      <div class="card">
+        <h2>บท / ตอน</h2>
+        <ul class="chlist" id="chList"></ul>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" id="addCh">+ เพิ่มบท</button>
+          <button class="btn sm" id="upCh" title="เลื่อนขึ้น">↑</button>
+          <button class="btn sm" id="downCh" title="เลื่อนลง">↓</button>
+          <button class="btn sm danger" id="delCh">ลบ</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>ส่งออก</h2>
+        <div class="row">
+          <button class="btn sm" id="expCh">บทนี้ (.txt)</button>
+          <button class="btn sm" id="expAll">ทั้งเรื่อง (.txt)</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" id="chTitle" placeholder="ชื่อบท" style="flex:1;font-weight:700">
+        <button class="btn sm" id="fsDown" title="ลดขนาดตัวอักษร">A−</button>
+        <button class="btn sm" id="fsUp" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="btn sm" id="focusBtn" title="โหมดโฟกัส (Esc เพื่อออก)">🎯 โฟกัส</button>
+      </div>
+      <textarea id="editor" placeholder="เริ่มเขียนเรื่องของคุณที่นี่..."></textarea>
+      <div class="muted" id="saveState" style="margin-top:4px">บันทึกอัตโนมัติ</div>
+    </div>
+    <div class="ed-right">
+      <div class="card">
+        <h2>สถิติบทนี้</h2>
+        <div id="statCh"></div>
+      </div>
+      <div class="card">
+        <h2>ทั้งเรื่อง</h2>
+        <div id="statAll"></div>
+        <label>เป้าหมายคำต่อวัน</label>
+        <input type="number" id="dailyGoal" min="0" step="100">
+        <div class="stat"><span>เขียนวันนี้</span><b id="todayWords">0</b></div>
+        <div class="bar"><div id="goalBar"></div></div>
+        <label>เป้าหมายความยาวทั้งเรื่อง (คำ)</label>
+        <input type="number" id="bookGoal" min="0" step="1000">
+        <div class="bar"><div id="bookBar" style="background:var(--accent2)"></div></div>
+      </div>
+      <div class="card">
+        <h2>คำที่ใช้บ่อยในบทนี้</h2>
+        <div class="muted">ช่วยสังเกตคำซ้ำซาก</div>
+        <div class="freq" id="freq"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IDEAS ============ -->
+<section class="tab" id="tab-ideas">
+  <div class="grid g2">
+    <div class="card">
+      <h2>🎲 เครื่องสุ่มไอเดียเรื่อง</h2>
+      <div class="muted">กด 🔒 เพื่อล็อกช่องที่ชอบ แล้วสุ่มช่องที่เหลือใหม่</div>
+      <div class="row" style="margin:8px 0">
+        <label style="margin:0">แนวเรื่อง</label>
+        <select id="genreSel" style="width:auto"></select>
+      </div>
+      <div id="slots"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="rollIdea">🎲 สุ่มใหม่</button>
+        <button class="btn" id="saveIdea">💾 เก็บไอเดียนี้</button>
+        <button class="btn ai" id="aiExpandIdea">✨ ให้ AI ต่อยอด</button>
+      </div>
+      <div class="ai-out" id="aiIdeaOut"></div>
+    </div>
+    <div class="card">
+      <h2>⚡ โจทย์จุดประกาย</h2>
+      <div class="row">
+        <button class="btn" data-prompt="whatif">ถ้าหาก...?</button>
+        <button class="btn" data-prompt="opening">ประโยคเปิดเรื่อง</button>
+        <button class="btn" data-prompt="conflict">ความขัดแย้ง</button>
+        <button class="btn" data-prompt="scene">โจทย์ฉาก</button>
+        <button class="btn" data-prompt="title">ชื่อเรื่อง</button>
+      </div>
+      <div class="idea" id="promptOut" style="margin-top:12px">กดปุ่มด้านบนเพื่อรับโจทย์</div>
+      <div class="row"><button class="btn sm" id="savePrompt">💾 เก็บ</button></div>
+      <h3>✨ ระดมสมองกับ AI</h3>
+      <textarea id="aiFree" rows="3" placeholder="เช่น ขอ 5 ไอเดียจุดพลิกผันสำหรับนิยายสืบสวนที่ฆาตกรคือผู้เล่าเรื่อง"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn ai" id="aiFreeBtn">✨ ถาม AI</button><button class="btn sm" id="aiFreeSave">💾 เก็บคำตอบ</button></div>
+      <div class="ai-out" id="aiFreeOut"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📌 คลังไอเดียของเรื่องนี้</h2>
+    <textarea id="manualIdea" rows="2" placeholder="จดไอเดียของคุณเอง แล้วกดเพิ่ม"></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn sm" id="addManualIdea">+ เพิ่มไอเดีย</button></div>
+    <div id="ideaList"></div>
+  </div>
+</section>
+
+<!-- ============ CHARACTERS ============ -->
+<section class="tab" id="tab-chars">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">ตัวละครทั้งหมด</h2>
+      <div class="row">
+        <button class="btn primary" id="newChar">+ สร้างตัวละคร</button>
+        <button class="btn" id="randChar">🎲 สุ่มตัวละครใหม่</button>
+      </div>
+    </div>
+    <div class="cards" id="charCards" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>🎲 สุ่มชื่อ</h2>
+    <div class="row">
+      <select id="nameType" style="width:auto">
+        <option value="thai-f">ชื่อไทย (หญิง)</option>
+        <option value="thai-m">ชื่อไทย (ชาย)</option>
+        <option value="nick">ชื่อเล่น</option>
+        <option value="fantasy">ชื่อแฟนตาซี</option>
+        <option value="chinese">ชื่อจีน (กำลังภายใน)</option>
+      </select>
+      <button class="btn" id="rollNames">สุ่ม 10 ชื่อ</button>
+    </div>
+    <div id="nameOut" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- ============ PLOT ============ -->
+<section class="tab" id="tab-plot">
+  <div class="grid g2">
+    <div class="card">
+      <h2>โครงเรื่องหลัก</h2>
+      <label>เลือกโครงสร้าง</label>
+      <select id="tplSel"></select>
+      <div class="muted" id="tplDesc" style="margin-top:6px"></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="row" style="margin-bottom:10px"><button class="btn ai" id="aiPlot">✨ ให้ AI ช่วยร่างโครงเรื่องตามโครงสร้างนี้</button></div>
+      <div class="ai-out" id="aiPlotOut"></div>
+      <div id="beats"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>เรื่องย่อ &amp; แก่นเรื่อง</h2>
+        <label>ประโยคเดียวสรุปเรื่อง (Logline)</label>
+        <input type="text" id="logline" placeholder="เมื่อ [ตัวเอก] ต้อง [เป้าหมาย] แต่ [อุปสรรค] ไม่เช่นนั้น [เดิมพัน]">
+        <label>แก่นเรื่อง (Theme)</label>
+        <input type="text" id="theme" placeholder="เช่น ความรักไม่ใช่การครอบครอง">
+        <label>เรื่องย่อ</label>
+        <textarea id="synopsis" rows="6"></textarea>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">ลำดับฉาก / บท</h2><button class="btn sm" id="addScene">+ เพิ่มฉาก</button></div>
+        <div class="muted" style="margin-bottom:8px">วางแผนทีละฉาก แล้วสร้างเป็นบทในหน้า "เขียน" ได้ด้วยคลิกเดียว</div>
+        <div id="scenes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="tab" id="tab-proof">
+  <div class="card">
+    <h2>ตรวจคำผิดและเครื่องหมายวรรคตอน</h2>
+    <div class="muted">ตรวจตามหลักเกณฑ์ราชบัณฑิตยสถาน (สำนักงานราชบัณฑิตยสภา): คำที่มักเขียนผิด, คำทับศัพท์, การเว้นวรรค, ไม้ยมก, ไปยาลน้อย, วงเล็บ, อัญประกาศ, ลำดับสระ-วรรณยุกต์ ฯลฯ — เป็นการตรวจแบบกฎ จึงไม่ครอบคลุมทุกคำ ใช้ปุ่ม "✨ AI ตรวจละเอียด" เพื่อตรวจเชิงลึกเพิ่มเติม</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="pullCh">⬇️ ดึงข้อความจากบทปัจจุบัน</button>
+      <button class="btn primary" id="runProof">🔍 ตรวจ</button>
+      <button class="btn" id="fixAll">✔ แก้ทั้งหมดที่แก้อัตโนมัติได้</button>
+      <button class="btn" id="pushCh">⬆️ บันทึกกลับไปที่บท</button>
+      <button class="btn ai" id="aiProof">✨ AI ตรวจละเอียด</button>
+      <label style="margin:0"><input type="checkbox" id="showInfo" checked> แสดงข้อแนะนำด้านสไตล์</label>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">ข้อความ</h3>
+      <textarea id="proofIn" rows="8" placeholder="วางข้อความที่ต้องการตรวจ หรือดึงจากบทปัจจุบัน"></textarea>
+      <h3>ผลการตรวจ (คลิกที่ไฮไลต์เพื่อดูรายละเอียด)</h3>
+      <div class="proof-view" id="proofView"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" id="issueHead">รายการที่พบ</h3>
+      <div class="row muted" style="margin-bottom:6px">
+        <span><span class="lv error" style="display:inline-block;margin:0"></span> ผิด</span>
+        <span><span class="lv warning" style="display:inline-block;margin:0"></span> น่าจะผิด/ควรแก้</span>
+        <span><span class="lv info" style="display:inline-block;margin:0"></span> ข้อแนะนำ</span>
+      </div>
+      <div class="issues" id="issues"></div>
+      <div class="ai-out" id="aiProofOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="tab" id="tab-settings">
+  <div class="grid g2">
+    <div class="card">
+      <h2>✨ ผู้ช่วย AI (ไม่บังคับ)</h2>
+      <div class="muted">ฟีเจอร์ทั้งหมดใช้งานได้โดยไม่ต้องมี AI — ถ้าต้องการให้ AI ช่วยคิดไอเดีย ขยายตัวละคร ร่างพล็อต และตรวจภาษาเชิงลึก ให้ใส่ Anthropic API key (สร้างได้ที่ console.anthropic.com) คีย์จะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น และส่งตรงไปยัง Anthropic</div>
+      <label>Anthropic API key</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-...">
+      <label>โมเดล</label>
+      <select id="aiModel">
+        <option value="claude-opus-5-5">Claude Opus 5.5 (ฉลาดที่สุด — แนะนำ)</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (เร็ว ประหยัดกว่า)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (เร็วที่สุด ถูกที่สุด)</option>
+      </select>
+      <label>ความลึกในการคิด</label>
+      <select id="aiEffort">
+        <option value="low">เร็ว (low)</option>
+        <option value="medium">สมดุล (medium)</option>
+        <option value="high">คิดละเอียด (high)</option>
+      </select>
+      <div class="row" style="margin-top:10px"><button class="btn" id="testAi">ทดสอบการเชื่อมต่อ</button><span class="muted" id="aiStatus"></span></div>
+    </div>
+    <div class="card">
+      <h2>การคำนวณ</h2>
+      <label>ความเร็วในการอ่าน (คำ/นาที)</label>
+      <input type="number" id="wpm" min="50" step="10">
+      <label>จำนวนคำต่อหน้า (สำหรับประมาณจำนวนหน้า)</label>
+      <input type="number" id="wpp" min="50" step="10">
+      <div class="muted" style="margin-top:6px">การนับคำภาษาไทยใช้ตัวตัดคำของเบราว์เซอร์ (Intl.Segmenter) ซึ่งอาจต่างจากโปรแกรมอื่นเล็กน้อย</div>
+      <h2 style="margin-top:18px">สำรองข้อมูล</h2>
+      <div class="muted">ข้อมูลทั้งหมดเก็บในเบราว์เซอร์ (localStorage) ควรสำรองเป็นไฟล์เป็นระยะ</div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="backup">⬇️ ดาวน์โหลดไฟล์สำรอง (.json)</button>
+        <label class="btn" style="margin:0;color:inherit;font-size:inherit">⬆️ นำเข้าไฟล์สำรอง<input type="file" id="restore" accept=".json" hidden></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn danger" id="delProj">🗑 ลบเรื่องปัจจุบัน</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- character modal -->
+<div class="modal-bg" id="charModal">
+  <div class="modal">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0;font-family:Trirong,serif">ข้อมูลตัวละคร</h2><button class="btn sm" id="closeChar">✕</button></div>
+    <div id="charForm"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="randTraits">🎲 สุ่มเติมช่องที่ว่าง</button>
+      <button class="btn ai" id="aiChar">✨ ให้ AI ขยายรายละเอียด</button>
+      <span style="flex:1"></span>
+      <button class="btn danger" id="delChar">ลบ</button>
+      <button class="btn primary" id="saveChar">บันทึก</button>
+    </div>
+    <div class="ai-out" id="aiCharOut"></div>
+  </div>
+</div>
+
+<!-- project modal -->
+<div class="modal-bg" id="projModal">
+  <div class="modal" style="max-width:520px">
+    <h2 style="margin-top:0;font-family:Trirong,serif">ข้อมูลเรื่อง</h2>
+    <label>ชื่อเรื่อง</label><input type="text" id="pTitle">
+    <label>นามปากกา</label><input type="text" id="pAuthor">
+    <label>แนวเรื่อง</label><input type="text" id="pGenre" placeholder="เช่น แฟนตาซี, โรแมนติก">
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn" id="pCancel">ยกเลิก</button><button class="btn primary" id="pSave">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   UTILITIES
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const pickN = (a, n) => { const c = [...a]; const out = []; while (out.length < n && c.length) out.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]); return out; };
+const fmt = n => Number(n || 0).toLocaleString('th-TH');
+const todayStr = () => new Date().toISOString().slice(0, 10);
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+function download(name, text, type = 'text/plain') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* =====================================================================
+   THAI TEXT COUNTING
+   ===================================================================== */
+const hasSeg = typeof Intl !== 'undefined' && Intl.Segmenter;
+const wordSeg = hasSeg ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+const graphSeg = hasSeg ? new Intl.Segmenter('th', { granularity: 'grapheme' }) : null;
+
+function words(text) {
+  if (!text) return [];
+  if (wordSeg) return Array.from(wordSeg.segment(text)).filter(s => s.isWordLike).map(s => s.segment);
+  return text.split(/\s+/).filter(Boolean);
+}
+function countStats(text) {
+  text = text || '';
+  const w = words(text);
+  const codepoints = Array.from(text).length;
+  const noSpace = Array.from(text.replace(/\s/g, '')).length;
+  const graphemes = graphSeg ? Array.from(graphSeg.segment(text.replace(/\s/g, ''))).length : noSpace;
+  const thaiConsonants = (text.match(/[ก-ฮ]/g) || []).length;
+  const paragraphs = text.split(/\n+/).filter(l => l.trim()).length;
+  const lines = text ? text.split('\n').length : 0;
+  const dialogue = (text.match(/["“][^"”\n]*["”]/g) || []).length;
+  return { words: w.length, codepoints, noSpace, graphemes, thaiConsonants, paragraphs, lines, dialogue, wordList: w };
+}
+const STOP = new Set('ที่ และ ของ ใน ไม่ เป็น มี ได้ ให้ ไป มา ก็ จะ ว่า กับ แต่ ด้วย แล้ว นี้ นั้น อยู่ คือ หรือ ซึ่ง ถึง จาก เพื่อ โดย ยัง เขา เธอ ฉัน ผม เรา มัน ตัว คน อย่าง เมื่อ ถ้า กัน อีก ทั้ง ขึ้น ลง ออก เข้า เอง ๆ the a an and of to in is it'.split(' '));
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const KEY = 'writerCompanion.v1';
+let S;
+function newProject(title = 'เรื่องใหม่') {
+  return {
+    id: uid(), title, author: '', genre: '', created: Date.now(),
+    chapters: [{ id: uid(), title: 'บทที่ 1', text: '' }], curCh: 0,
+    characters: [], ideas: [], scenes: [],
+    plot: { template: 'three', beats: {}, logline: '', theme: '', synopsis: '' },
+    dailyGoal: 1000, bookGoal: 60000, daily: { date: todayStr(), start: 0 }
+  };
+}
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || !S.projects || !S.projects.length) {
+    S = { projects: [newProject('นิยายเรื่องแรกของฉัน')], cur: 0,
+      settings: { apiKey: '', model: 'claude-opus-5-5', effort: 'medium', wpm: 200, wpp: 300, fs: 18, dark: false } };
+  }
+  S.settings = Object.assign({ apiKey: '', model: 'claude-opus-5-5', effort: 'medium', wpm: 200, wpp: 300, fs: 18, dark: false }, S.settings);
+}
+let saveTimer;
+function save(now) {
+  clearTimeout(saveTimer);
+  const doit = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); $('#saveState').textContent = 'บันทึกแล้ว ' + new Date().toLocaleTimeString('th-TH'); } catch (e) { $('#saveState').textContent = '⚠️ บันทึกไม่สำเร็จ: ' + e.message; } };
+  if (now) doit(); else { $('#saveState').textContent = 'กำลังบันทึก...'; saveTimer = setTimeout(doit, 600); }
+}
+const P = () => S.projects[S.cur];
+const CH = () => P().chapters[P().curCh] || P().chapters[0];
+function totalWords(p = P()) { return p.chapters.reduce((a, c) => a + words(c.text).length, 0); }
+
+/* =====================================================================
+   PROJECTS & NAV
+   ===================================================================== */
+function renderProjects() {
+  $('#projSel').innerHTML = S.projects.map((p, i) => `<option value="${i}" ${i === S.cur ? 'selected' : ''}>${esc(p.title)}</option>`).join('');
+}
+$('#projSel').onchange = e => { S.cur = +e.target.value; save(); renderAll(); };
+$('#newProj').onclick = () => { S.projects.push(newProject()); S.cur = S.projects.length - 1; save(); renderAll(); openProjModal(); };
+$('#renProj').onclick = openProjModal;
+function openProjModal() { const p = P(); $('#pTitle').value = p.title; $('#pAuthor').value = p.author || ''; $('#pGenre').value = p.genre || ''; $('#projModal').classList.add('show'); $('#pTitle').focus(); }
+$('#pCancel').onclick = () => $('#projModal').classList.remove('show');
+$('#pSave').onclick = () => { const p = P(); p.title = $('#pTitle').value.trim() || 'ไม่มีชื่อ'; p.author = $('#pAuthor').value.trim(); p.genre = $('#pGenre').value.trim(); $('#projModal').classList.remove('show'); save(); renderProjects(); };
+$('#delProj').onclick = () => {
+  if (!confirm(`ลบเรื่อง "${P().title}" ถาวร? (ควรสำรองข้อมูลก่อน)`)) return;
+  S.projects.splice(S.cur, 1); if (!S.projects.length) S.projects.push(newProject()); S.cur = 0; save(); renderAll();
+};
+$('#nav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#nav button').forEach(x => x.classList.toggle('active', x === b));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
+  if (b.dataset.tab === 'plot') renderPlot();
+};
+$('#themeBtn').onclick = () => { S.settings.dark = !S.settings.dark; document.body.classList.toggle('dark', S.settings.dark); save(); };
+
+/* =====================================================================
+   WRITE TAB
+   ===================================================================== */
+function renderChapters() {
+  const p = P();
+  $('#chList').innerHTML = p.chapters.map((c, i) => `<li data-i="${i}" class="${i === p.curCh ? 'active' : ''}"><span>${esc(c.title || 'ไม่มีชื่อ')}</span><span class="wc">${fmt(words(c.text).length)}</span></li>`).join('');
+}
+function loadChapter() {
+  const c = CH(); $('#chTitle').value = c.title; $('#editor').value = c.text; updateStats();
+}
+$('#chList').onclick = e => { const li = e.target.closest('li'); if (!li) return; P().curCh = +li.dataset.i; save(); renderChapters(); loadChapter(); };
+$('#addCh').onclick = () => { const p = P(); p.chapters.push({ id: uid(), title: 'บทที่ ' + (p.chapters.length + 1), text: '' }); p.curCh = p.chapters.length - 1; save(); renderChapters(); loadChapter(); $('#chTitle').focus(); };
+$('#delCh').onclick = () => {
+  const p = P(); if (p.chapters.length < 2) return toast('ต้องมีอย่างน้อย 1 บท');
+  if (!confirm(`ลบ "${CH().title}"?`)) return;
+  p.chapters.splice(p.curCh, 1); p.curCh = Math.max(0, p.curCh - 1); save(); renderChapters(); loadChapter();
+};
+function moveCh(d) { const p = P(), i = p.curCh, j = i + d; if (j < 0 || j >= p.chapters.length) return; [p.chapters[i], p.chapters[j]] = [p.chapters[j], p.chapters[i]]; p.curCh = j; save(); renderChapters(); }
+$('#upCh').onclick = () => moveCh(-1); $('#downCh').onclick = () => moveCh(1);
+$('#chTitle').oninput = e => { CH().title = e.target.value; save(); renderChapters(); };
+let statTimer;
+$('#editor').oninput = e => { CH().text = e.target.value; save(); clearTimeout(statTimer); statTimer = setTimeout(() => { updateStats(); renderChapters(); }, 250); };
+$('#editor').addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText('\t', s, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input')); }
+});
+function setFs(v) { S.settings.fs = Math.max(12, Math.min(30, v)); document.documentElement.style.setProperty('--edfs', S.settings.fs + 'px'); save(); }
+$('#fsUp').onclick = () => setFs(S.settings.fs + 1); $('#fsDown').onclick = () => setFs(S.settings.fs - 1);
+$('#focusBtn').onclick = () => { document.body.classList.toggle('focus'); $('#editor').focus(); if (document.body.classList.contains('focus')) toast('กด Esc เพื่อออกจากโหมดโฟกัส'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('focus'); $$('.modal-bg').forEach(m => m.classList.remove('show')); } });
+
+function statRow(k, v) { return `<div class="stat"><span>${k}</span><b>${v}</b></div>`; }
+function mins(w) { const m = w / (S.settings.wpm || 200); return m < 1 ? '< 1 นาที' : m < 60 ? Math.round(m) + ' นาที' : Math.floor(m / 60) + ' ชม. ' + Math.round(m % 60) + ' นาที'; }
+function updateStats() {
+  const p = P(), st = countStats(CH().text);
+  $('#statCh').innerHTML =
+    statRow('จำนวนคำ', fmt(st.words)) +
+    statRow('ตัวอักษร (รวมช่องว่าง)', fmt(st.codepoints)) +
+    statRow('ตัวอักษร (ไม่รวมช่องว่าง)', fmt(st.noSpace)) +
+    statRow('ตัวอักษรที่มองเห็น <span class="muted">(สระ/วรรณยุกต์รวมกับพยัญชนะ)</span>', fmt(st.graphemes)) +
+    statRow('พยัญชนะไทย', fmt(st.thaiConsonants)) +
+    statRow('ย่อหน้า', fmt(st.paragraphs)) +
+    statRow('บทพูด (ในเครื่องหมายคำพูด)', fmt(st.dialogue)) +
+    statRow('เวลาอ่านโดยประมาณ', mins(st.words)) +
+    statRow('จำนวนหน้าโดยประมาณ', (st.words / (S.settings.wpp || 300)).toFixed(1));
+  let tw = 0, tc = 0, tn = 0;
+  p.chapters.forEach(c => { const s = c === CH() ? st : countStats(c.text); tw += s.words; tc += s.codepoints; tn += s.noSpace; });
+  $('#statAll').innerHTML = statRow('จำนวนบท', fmt(p.chapters.length)) + statRow('จำนวนคำรวม', fmt(tw)) +
+    statRow('ตัวอักษรรวม (รวมช่องว่าง)', fmt(tc)) + statRow('ตัวอักษรรวม (ไม่รวมช่องว่าง)', fmt(tn)) +
+    statRow('เวลาอ่านทั้งเรื่อง', mins(tw)) + statRow('จำนวนหน้าโดยประมาณ', fmt(Math.ceil(tw / (S.settings.wpp || 300))));
+  // daily progress
+  if (!p.daily || p.daily.date !== todayStr()) p.daily = { date: todayStr(), start: tw };
+  const today = Math.max(0, tw - p.daily.start);
+  $('#todayWords').textContent = fmt(today) + ' / ' + fmt(p.dailyGoal);
+  $('#goalBar').style.width = Math.min(100, p.dailyGoal ? today / p.dailyGoal * 100 : 0) + '%';
+  $('#bookBar').style.width = Math.min(100, p.bookGoal ? tw / p.bookGoal * 100 : 0) + '%';
+  $('#bookBar').title = fmt(tw) + ' / ' + fmt(p.bookGoal) + ' คำ';
+  // frequency
+  const freq = {};
+  st.wordList.forEach(w => { if (w.length < 2 || STOP.has(w.toLowerCase()) || /^\d+$/.test(w)) return; freq[w] = (freq[w] || 0) + 1; });
+  const top = Object.entries(freq).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 20);
+  $('#freq').innerHTML = top.length ? top.map(([w, n]) => `<span>${esc(w)} ×${n}</span>`).join('') : '<span class="muted" style="background:none">ยังไม่มีคำซ้ำ</span>';
+}
+$('#dailyGoal').oninput = e => { P().dailyGoal = +e.target.value || 0; save(); updateStats(); };
+$('#bookGoal').oninput = e => { P().bookGoal = +e.target.value || 0; save(); updateStats(); };
+const safeName = s => (s || 'untitled').replace(/[\\/:*?"<>|]/g, '_');
+$('#expCh').onclick = () => download(safeName(CH().title) + '.txt', CH().title + '\n\n' + CH().text);
+$('#expAll').onclick = () => { const p = P(); download(safeName(p.title) + '.txt', p.title + (p.author ? '\nโดย ' + p.author : '') + '\n\n' + p.chapters.map(c => c.title + '\n\n' + c.text).join('\n\n\n')); };
+
+/* =====================================================================
+   IDEA GENERATOR
+   ===================================================================== */
+const GENRES = {
+  'ทุกแนว': {},
+  'แฟนตาซี': { setting: ['อาณาจักรลอยฟ้าที่กำลังร่วงหล่น', 'ป่าต้องห้ามที่ต้นไม้กระซิบความลับ', 'สถาบันเวทมนตร์ที่นักเรียนหายตัวทุกปี', 'เมืองใต้ดินของคนแคระที่ไม่เคยเห็นดวงอาทิตย์', 'ดินแดนที่เวทมนตร์ต้องแลกด้วยความทรงจำ'], who: ['เด็กกำพร้าที่เกิดมาไร้พลังเวท', 'มังกรตัวสุดท้ายที่ถูกสาปเป็นมนุษย์', 'นักล่าแม่มดที่เพิ่งรู้ว่าตัวเองเป็นแม่มด', 'เจ้าหญิงที่ถูกทำนายว่าจะทำลายโลก'] },
+  'โรแมนติก': { setting: ['ร้านกาแฟเล็ก ๆ ริมทะเลที่ใกล้ปิดกิจการ', 'งานแต่งงานของแฟนเก่า', 'ออฟฟิศที่มีกฎห้ามคบหากัน', 'เกาะห่างไกลที่ติดพายุหนึ่งสัปดาห์', 'คอนโดห้องติดกันที่ผนังบางเกินไป'], who: ['นักเขียนบทละครที่ไม่เชื่อในความรัก', 'ทายาทธุรกิจที่หนีงานหมั้น', 'หมอฟันขี้อายที่แอบเป็นนักร้องกลางคืน', 'เชฟอารมณ์ร้อนที่สูญเสียการรับรส'] },
+  'สืบสวน': { setting: ['หมู่บ้านบนดอยที่ทุกคนมีความลับ', 'รถไฟข้ามคืนสายใต้', 'คฤหาสน์เก่าในวันเปิดพินัยกรรม', 'โรงพยาบาลจิตเวชที่ปิดตัวไปสิบปี', 'กองถ่ายละครหลังข่าว'], who: ['นักข่าวสายอาชญากรรมที่ถูกพักงาน', 'ตำรวจหญิงที่จำหน้าคนไม่ได้', 'แม่บ้านที่สังเกตเห็นทุกอย่าง', 'อดีตนักต้มตุ๋นที่ต้องมาช่วยตำรวจ'] },
+  'สยองขวัญ': { setting: ['บ้านเช่าราคาถูกผิดปกติ', 'หอพักนักศึกษาตึกที่ถูกปิดชั้นสี่', 'งานศพที่ศพหายไปกลางพิธี', 'โรงเรียนประจำกลางป่า', 'แอปหาคู่ที่จับคู่ให้กับคนตาย'], who: ['หมอผีที่ไม่เชื่อเรื่องผี', 'เด็กสาวที่ได้ยินเสียงจากกระจก', 'ช่างภาพที่เห็นเงาในทุกรูป', 'สัปเหร่อหนุ่มที่เพิ่งรับงานแรก'] },
+  'ไซไฟ': { setting: ['สถานีอวกาศที่ขาดการติดต่อกับโลก', 'กรุงเทพฯ ปี 2150 ที่จมอยู่ใต้น้ำ', 'เมืองที่ความทรงจำซื้อขายได้', 'ยานอพยพที่เดินทางมาสามร้อยปี', 'โลกที่ AI ได้รับสิทธิ์เป็นพลเมือง'], who: ['หุ่นยนต์ดูแลผู้สูงอายุที่เริ่มฝัน', 'โคลนที่ค้นพบว่าตัวต้นแบบยังมีชีวิต', 'โปรแกรมเมอร์ที่ติดอยู่ในลูปเวลา', 'นักบินอวกาศที่ตื่นจากไฮเบอร์เนตคนเดียว'] },
+  'ย้อนยุค / ทะลุมิติ': { setting: ['กรุงศรีอยุธยาก่อนเสียกรุงครั้งที่สอง', 'วังหลวงสมัยรัชกาลที่ห้า', 'ราชสำนักจีนโบราณ', 'สยามยุคสงครามโลกครั้งที่สอง', 'ตลาดน้ำร้อยปีที่ทุกอย่างหยุดนิ่ง'], who: ['นักประวัติศาสตร์ที่ตื่นมาในร่างนางกำนัล', 'หมอยุคปัจจุบันที่ทะลุมิติไปเป็นหมอหลวง', 'นักเรียนที่ซื้อแหวนโบราณจากตลาดนัด', 'ทหารยุคเก่าที่ตื่นมาในปัจจุบัน'] },
+  'กำลังภายใน': { setting: ['สำนักกระบี่ที่ถูกล้างบาง', 'ยุทธภพที่คัมภีร์ลับถูกแบ่งเป็นเจ็ดส่วน', 'โรงเตี๊ยมกลางทางสายไหม', 'หุบเขาที่ไม่มีผู้ใดออกมามีชีวิต'], who: ['ศิษย์รับใช้ที่ไม่มีพรสวรรค์', 'จอมมารที่อยากเกษียณ', 'คุณหนูตระกูลใหญ่ที่แอบฝึกวิชาต้องห้าม', 'มือสังหารที่ลืมว่าตัวเองเป็นใคร'] }
+};
+const IDEA_BASE = {
+  who: ['พนักงานส่งของที่ส่งพัสดุผิดบ้าน', 'คุณยายที่เคยเป็นสายลับ', 'ครูบ้านนอกที่มีอดีตลึกลับ', 'ไอดอลที่กำลังจะถูกลืม', 'ฝาแฝดที่สลับชีวิตกัน', 'นักโทษที่เพิ่งพ้นโทษ', 'เด็กชายที่ไม่เคยโกหก', 'คนเฝ้าประภาคาร', 'เจ้าของร้านรับซื้อของเก่า', 'ทนายความที่แพ้คดีไม่เป็น', 'นักดนตรีข้างถนนตาบอด', 'แม่เลี้ยงเดี่ยวที่ทำงานกะดึก'],
+  want: ['ตามหาพ่อที่หายตัวไปยี่สิบปี', 'ล้างมลทินให้คนที่ตนรัก', 'ชนะการแข่งขันครั้งสุดท้าย', 'ลบความทรงจำหนึ่งวันออกไป', 'ปกป้องความลับของครอบครัว', 'หนีจากชีวิตที่ถูกกำหนด', 'แก้แค้นให้เพื่อนรัก', 'กลับบ้านให้ทันก่อนพระจันทร์เต็มดวง', 'พิสูจน์ว่าตัวเองไม่ได้บ้า', 'ไถ่โทษความผิดในอดีต', 'ทำตามสัญญาที่ให้ไว้กับคนตาย'],
+  obstacle: ['คนที่ต้องเผชิญหน้าคือคนที่รักที่สุด', 'เวลาเหลือเพียงเจ็ดวัน', 'ไม่มีใครเชื่อสิ่งที่พูด', 'ความลับของตัวเองกำลังจะถูกเปิดโปง', 'ศัตรูรู้ทุกการเคลื่อนไหวล่วงหน้า', 'ต้องทำงานร่วมกับคู่อริ', 'ร่างกายกำลังค่อย ๆ ล้มเหลว', 'กฎหมายอยู่ข้างฝ่ายตรงข้าม', 'ทุกครั้งที่ใช้พลังจะเสียบางอย่างไป'],
+  stakes: ['ไม่เช่นนั้นจะสูญเสียตัวตนไปตลอดกาล', 'ไม่เช่นนั้นทั้งเมืองจะล่มสลาย', 'ไม่เช่นนั้นคนที่รักจะต้องตาย', 'ไม่เช่นนั้นความจริงจะถูกฝังไปตลอดกาล', 'ไม่เช่นนั้นจะต้องกลายเป็นสิ่งที่ตัวเองเกลียด', 'ไม่เช่นนั้นจะไม่ได้กลับบ้านอีกเลย'],
+  setting: ['ตลาดโต้รุ่งในเมืองชายแดน', 'คอนโดหรูที่ไฟดับทั้งตึก', 'วัดร้างบนเกาะกลางแม่น้ำ', 'ค่ายลูกเสือในฤดูฝน', 'เรือสำราญกลางทะเลอันดามัน', 'เมืองเล็ก ๆ ที่นาฬิกาทุกเรือนหยุดเดิน', 'โรงละครเก่าที่กำลังจะถูกรื้อ'],
+  twist: ['ผู้ช่วยที่ไว้ใจที่สุดคือผู้บงการ', 'ตัวเอกเป็นคนก่อเหตุเองโดยไม่รู้ตัว', 'ทุกอย่างเกิดขึ้นแล้วมาก่อน — นี่คือรอบที่ร้อย', 'ศัตรูพยายามปกป้องตัวเอกมาตลอด', 'คนที่ตายไปแล้วยังมีชีวิตอยู่', 'ผู้เล่าเรื่องโกหกผู้อ่านมาตั้งแต่ต้น', 'สิ่งที่ตามหาไม่เคยมีอยู่จริง', 'ตัวเอกและตัวร้ายคือคนคนเดียวกันต่างช่วงเวลา'],
+  theme: ['การให้อภัยตัวเอง', 'ราคาของความทะเยอทะยาน', 'ครอบครัวที่เลือกเอง', 'ความจริงกับความสุข อะไรสำคัญกว่า', 'การปล่อยวาง', 'อำนาจทำให้คนเปลี่ยน', 'ความรักที่ไม่ต้องครอบครอง', 'ตัวตนที่แท้จริงกับสิ่งที่สังคมคาดหวัง']
+};
+const SLOT_LABELS = { who: 'ตัวเอก', want: 'ต้องการ', obstacle: 'แต่', stakes: 'เดิมพัน', setting: 'ฉากหลัง', twist: 'จุดหักมุม', theme: 'แก่นเรื่อง' };
+let idea = {}, locks = {};
+function poolFor(k) { const g = GENRES[$('#genreSel').value] || {}; return [...(g[k] || []), ...(g[k] ? g[k] : []), ...IDEA_BASE[k]]; }
+function rollIdea() { Object.keys(SLOT_LABELS).forEach(k => { if (!locks[k] || !idea[k]) idea[k] = pick(poolFor(k)); }); renderSlots(); }
+function renderSlots() {
+  $('#slots').innerHTML = Object.entries(SLOT_LABELS).map(([k, l]) => `<div class="slot"><div class="k">${l}</div><div class="v" contenteditable="true" data-k="${k}">${esc(idea[k])}</div><button class="lock ${locks[k] ? 'on' : ''}" data-k="${k}" title="ล็อก">${locks[k] ? '🔒' : '🔓'}</button><button class="lock" data-r="${k}" title="สุ่มช่องนี้">🎲</button></div>`).join('');
+}
+$('#slots').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { locks[b.dataset.k] = !locks[b.dataset.k]; renderSlots(); }
+  if (b.dataset.r) { idea[b.dataset.r] = pick(poolFor(b.dataset.r)); renderSlots(); }
+};
+$('#slots').oninput = e => { const k = e.target.dataset.k; if (k) idea[k] = e.target.textContent; };
+const ideaText = () => `ตัวเอก: ${idea.who}\nต้องการ: ${idea.want}\nแต่: ${idea.obstacle}\nเดิมพัน: ${idea.stakes}\nฉากหลัง: ${idea.setting}\nจุดหักมุม: ${idea.twist}\nแก่นเรื่อง: ${idea.theme}`;
+$('#rollIdea').onclick = rollIdea;
+$('#genreSel').onchange = rollIdea;
+function addIdea(text, tag) { P().ideas.unshift({ id: uid(), text: text.trim(), tag, at: Date.now() }); save(); renderIdeas(); toast('เก็บไอเดียแล้ว'); }
+$('#saveIdea').onclick = () => addIdea(ideaText(), 'สุ่ม: ' + $('#genreSel').value);
+$('#addManualIdea').onclick = () => { const v = $('#manualIdea').value.trim(); if (!v) return; addIdea(v, 'จดเอง'); $('#manualIdea').value = ''; };
+function renderIdeas() {
+  const list = P().ideas;
+  $('#ideaList').innerHTML = list.length ? list.map(i => `<div class="idea"><div class="row" style="justify-content:space-between"><span class="chip">${esc(i.tag || '')}</span><span><button class="btn sm" data-copy="${i.id}">คัดลอก</button> <button class="btn sm danger" data-del="${i.id}">ลบ</button></span></div>${esc(i.text)}</div>`).join('') : '<div class="muted">ยังไม่มีไอเดียที่เก็บไว้</div>';
+}
+$('#ideaList').onclick = e => {
+  const d = e.target.dataset;
+  if (d.del) { P().ideas = P().ideas.filter(i => i.id !== d.del); save(); renderIdeas(); }
+  if (d.copy) { navigator.clipboard?.writeText(P().ideas.find(i => i.id === d.copy).text); toast('คัดลอกแล้ว'); }
+};
+const PROMPTS = {
+  whatif: ['ถ้าหากทุกคนเห็นตัวเลขวันตายของคนอื่นยกเว้นของตัวเอง?', 'ถ้าหากความฝันของเราคือความทรงจำของคนอื่น?', 'ถ้าหากเงาของคุณเริ่มทำในสิ่งที่คุณไม่ได้ทำ?', 'ถ้าหากโทรศัพท์ได้รับข้อความจากตัวเองในอีกสิบปี?', 'ถ้าหากการโกหกทำให้ร่างกายค่อย ๆ โปร่งใส?', 'ถ้าหากคนที่คุณรักลืมคุณทุกเช้า?', 'ถ้าหากสัตว์เลี้ยงทุกตัวคือสายลับ?', 'ถ้าหากเมืองหนึ่งไม่มีกลางคืนมาร้อยปี?', 'ถ้าหากเงินตราของโลกคือเวลาชีวิต?', 'ถ้าหากคุณตื่นมาในงานศพของตัวเอง?'],
+  opening: ['"ฉันตายมาแล้วสามครั้ง และครั้งนี้ฉันจะไม่ยอมตายฟรี ๆ"', 'จดหมายฉบับนั้นมาถึงช้าไปยี่สิบปี', 'ไม่มีใครในหมู่บ้านนี้กล้าเอ่ยชื่อของเธอ', 'ฝนตกมาสี่สิบวันแล้ว และวันนี้มันเริ่มตกขึ้นฟ้า', 'วันที่แม่หายตัวไป เธอทิ้งไว้แค่กุญแจหนึ่งดอกและคำว่า "อย่าเปิด"', 'ผมรู้ว่าเขาโกหก เพราะผมเป็นคนเขียนบทให้เขาพูดเอง', 'ร้านนี้เปิดเฉพาะคืนที่ไม่มีพระจันทร์'],
+  conflict: ['ต้องเลือกระหว่างความฝันกับครอบครัว', 'เพื่อนสนิทสองคนรักคนคนเดียวกัน', 'ความจริงที่จะช่วยคนหนึ่งแต่ทำลายอีกคน', 'ตัวเอกต้องปกป้องคนที่เคยทำร้ายตน', 'กฎที่ตั้งขึ้นเพื่อปกป้องกลับกลายเป็นกรงขัง', 'หน้าที่ขัดกับศีลธรรมส่วนตัว', 'ต้องร่วมมือกับคนที่ฆ่าคนที่รัก'],
+  scene: ['เขียนฉากที่ตัวละครสองตัวทะเลาะกันโดยไม่พูดถึงเรื่องที่ทะเลาะจริง ๆ เลย', 'เขียนฉากรับประทานอาหารที่ความตึงเครียดค่อย ๆ ก่อตัว', 'เขียนฉากที่ตัวเอกพบสิ่งของที่ไม่ควรอยู่ตรงนั้น', 'เขียนฉากบอกลาโดยที่ตัวละครหนึ่งไม่รู้ว่าเป็นการบอกลา', 'เขียนฉากเดิมจากมุมมองของตัวร้าย', 'เขียนฉากที่ใช้ประสาทสัมผัสครบทั้งห้าในห้องมืด', 'เขียนฉากเปิดเผยความลับกลางพิธีสำคัญ'],
+  title: null
+};
+const TITLE_A = ['เงา', 'ดวงดาว', 'สายลม', 'รอยแผล', 'คำสาป', 'บันทึก', 'ม่านหมอก', 'เพลง', 'ดอกไม้', 'เปลวไฟ', 'กระจก', 'นาฬิกา', 'หัวใจ', 'บ่วง', 'จันทรา', 'ฤดู'];
+const TITLE_B = ['ที่ไม่มีวันลืม', 'แห่งรัตติกาล', 'ใต้เงาจันทร์', 'สีเลือด', 'ของคนตาย', 'กลางพายุ', 'ที่หายไป', 'แห่งคำสัญญา', 'ในความทรงจำ', 'สุดท้าย', 'ต้องห้าม', 'พันปี', 'ปลายฟ้า', 'ไร้นาม'];
+let lastPrompt = '';
+$$('[data-prompt]').forEach(b => b.onclick = () => {
+  const k = b.dataset.prompt;
+  lastPrompt = k === 'title' ? Array.from({ length: 5 }, () => pick(TITLE_A) + pick(TITLE_B)).join('\n') : pick(PROMPTS[k]);
+  $('#promptOut').textContent = lastPrompt;
+});
+$('#savePrompt').onclick = () => lastPrompt && addIdea(lastPrompt, 'โจทย์');
+
+/* =====================================================================
+   CHARACTERS
+   ===================================================================== */
+const CHAR_FIELDS = [
+  ['name', 'ชื่อ', 'text'], ['nick', 'ชื่อเล่น / ฉายา', 'text'], ['role', 'บทบาท', 'select', ['ตัวเอก', 'ตัวร้าย', 'คู่พระ/คู่นาง', 'ตัวประกอบหลัก', 'ผู้ชี้ทาง (Mentor)', 'เพื่อนคู่หู', 'ตัวประกอบ']],
+  ['age', 'อายุ', 'text'], ['gender', 'เพศ', 'text'], ['job', 'อาชีพ / สถานะ', 'text'],
+  ['look', 'รูปลักษณ์', 'area'], ['personality', 'นิสัย / บุคลิก', 'area'], ['strength', 'จุดแข็ง', 'text'], ['flaw', 'ข้อบกพร่อง', 'text'],
+  ['want', 'สิ่งที่ต้องการ (เป้าหมายภายนอก)', 'text'], ['need', 'สิ่งที่จำเป็นจริง ๆ (ความต้องการภายใน)', 'text'], ['fear', 'ความกลัว', 'text'], ['secret', 'ความลับ', 'text'],
+  ['habit', 'นิสัยติดตัว / คำพูดติดปาก', 'text'], ['backstory', 'ภูมิหลัง', 'area'], ['arc', 'พัฒนาการของตัวละคร (Character Arc)', 'area'], ['relations', 'ความสัมพันธ์กับตัวละครอื่น', 'area'], ['notes', 'บันทึกอื่น ๆ', 'area']
+];
+const TRAITS = {
+  personality: ['ใจดีแต่ปากร้าย', 'เงียบขรึม สังเกตทุกอย่าง', 'ร่าเริงเกินจริงเพื่อปกปิดความเศร้า', 'มั่นใจในตัวเองจนเกือบหยิ่ง', 'ขี้อายแต่ดื้อเงียบ', 'มีเหตุผล เย็นชา', 'อ่อนไหว รู้สึกลึกซึ้ง', 'ซื่อตรงจนเป็นภัยกับตัวเอง', 'เจ้าเล่ห์ มีเสน่ห์', 'ขี้ระแวง ไม่ไว้ใจใคร', 'อบอุ่น ชอบดูแลผู้อื่น', 'ขี้เล่น ไม่จริงจังกับอะไร'],
+  strength: ['ความจำดีเยี่ยม', 'อ่านใจคนเก่ง', 'อดทนไม่ยอมแพ้', 'มีไหวพริบเฉพาะหน้า', 'ฝีมือการต่อสู้', 'พูดโน้มน้าวเก่ง', 'ซื่อสัตย์ภักดี', 'ความคิดสร้างสรรค์'],
+  flaw: ['ไม่ยอมขอความช่วยเหลือ', 'หุนหันพลันแล่น', 'ยึดติดกับอดีต', 'โกหกจนเป็นนิสัย', 'ต้องการการยอมรับมากเกินไป', 'ไม่ไว้ใจใคร', 'ขี้ขลาดในเวลาสำคัญ', 'หยิ่งทะนง', 'ชอบควบคุมทุกอย่าง'],
+  want: ['ได้รับการยอมรับจากพ่อ', 'เงินก้อนใหญ่เพื่อหนีไปจากที่นี่', 'แก้แค้น', 'ค้นหาความจริงเรื่องอดีต', 'ชนะการแข่งขัน', 'ปกป้องน้องสาว', 'กอบกู้ชื่อเสียงตระกูล'],
+  need: ['เรียนรู้ที่จะให้อภัย', 'ยอมรับว่าตัวเองก็อ่อนแอได้', 'เข้าใจว่าครอบครัวไม่จำเป็นต้องเป็นสายเลือด', 'ปล่อยวางอดีต', 'กล้าเป็นตัวของตัวเอง', 'เชื่อใจผู้อื่น'],
+  fear: ['ถูกทอดทิ้ง', 'ความมืดและที่แคบ', 'กลายเป็นเหมือนพ่อแม่', 'ความล้มเหลวต่อหน้าผู้คน', 'การถูกลืม', 'สูญเสียการควบคุม', 'ความรัก'],
+  secret: ['เคยฆ่าคนโดยไม่ตั้งใจ', 'ไม่ใช่ลูกแท้ ๆ ของพ่อแม่', 'เป็นสายลับของฝ่ายตรงข้าม', 'ป่วยหนักและเหลือเวลาไม่มาก', 'แอบรักคนที่ไม่ควรรัก', 'ใช้ชื่อปลอมมาตลอดชีวิต'],
+  habit: ['หมุนแหวนเวลากังวล', 'ฮัมเพลงเก่าเวลาทำงาน', 'พูดว่า "ก็แค่นั้นแหละ" บ่อย ๆ', 'กัดเล็บ', 'จดทุกอย่างลงสมุดเล่มเล็ก', 'ไม่เคยนั่งหันหลังให้ประตู', 'ชงชาทุกครั้งที่เครียด']
+};
+const NAMES = {
+  'thai-f': ['กัญญาณัฐ', 'พิมพ์ลดา', 'ณัฐธิดา', 'ปรียาภรณ์', 'วรินทร์ลดา', 'ชนิดา', 'อรอุมา', 'ภัทรา', 'ศิริกาญจน์', 'มณีรัตน์', 'ขวัญข้าว', 'เพียงดาว', 'รินรดา', 'แพรวา', 'ดารินทร์', 'ลลิตา', 'นภัสสร', 'จันทร์เจ้า', 'บุษบา', 'กาหลง', 'การะเกด', 'แก้วตา', 'ฟ้าใส', 'ธารารัตน์'],
+  'thai-m': ['ภูริ', 'ธนกฤต', 'ณภัทร', 'กฤษดา', 'วายุ', 'ปกรณ์', 'ศุภวิชญ์', 'อัครเดช', 'ตะวัน', 'พายุ', 'ราเชน', 'เมฆินทร์', 'คณิน', 'ธราดล', 'อชิระ', 'ปรเมศวร์', 'ภาคิน', 'เตชินท์', 'กรณ์', 'ภูผา', 'นที', 'ชยพล', 'อินทัช', 'รามิล'],
+  nick: ['ข้าวหอม', 'น้ำฝน', 'ต้นกล้า', 'ใบเตย', 'ภูเขา', 'มะปราง', 'ฟ้า', 'ดิน', 'แบม', 'ปิ่น', 'โอ๊ต', 'ไผ่', 'กาย', 'มิว', 'จูน', 'ตังเม', 'บอส', 'เฟิร์น', 'ขิม', 'ปาย', 'ภูมิ', 'แตงไทย'],
+  surname: ['ศรีสุวรรณ', 'วงศ์ไพบูลย์', 'จันทร์เพ็ญ', 'ธนากร', 'รัตนวงศ์', 'บุญมาก', 'แสงอรุณ', 'อินทรประเสริฐ', 'สุขสวัสดิ์', 'เกียรติไกรวัล', 'พงษ์ธนา', 'ทองดี', 'นาคสวัสดิ์', 'ศักดิ์สิทธิ์'],
+  fa: ['อา', 'เอล', 'ไค', 'รี', 'ซา', 'โม', 'วา', 'ลู', 'เธ', 'ไอ', 'คา', 'โอ', 'เซ', 'ริน', 'มา', 'ดา', 'ไล', 'เนีย'],
+  fb: ['ริส', 'ดอร์', 'เลน', 'วิน', 'ธอส', 'เรีย', 'ลีน', 'เซียร์', 'มอนด์', 'รอน', 'เวน', 'ฟาร์', 'ลิส', 'แกน', 'ธีล', 'เดียน'],
+  cn1: ['หลี่', 'จาง', 'หวัง', 'เฉิน', 'หลิน', 'เซียว', 'มู่หรง', 'ซ่ง', 'ไป๋', 'เยี่ยน', 'ซางกวน', 'ตงฟาง', 'ลั่ว', 'เจียง'],
+  cn2: ['หยุน', 'เฟิง', 'เสวี่ย', 'หลง', 'อวี้', 'ชิง', 'หาน', 'เยว่', 'อิง', 'เทียน', 'จื่อ', 'หลัน', 'อี้', 'เซียน', 'ฮวา', 'เฉิง']
+};
+function genName(t) {
+  if (t === 'thai-f' || t === 'thai-m') return pick(NAMES[t]) + ' ' + pick(NAMES.surname);
+  if (t === 'nick') return pick(NAMES.nick);
+  if (t === 'fantasy') return pick(NAMES.fa) + (Math.random() < .4 ? pick(NAMES.fa) : '') + pick(NAMES.fb);
+  return pick(NAMES.cn1) + pick(NAMES.cn2) + (Math.random() < .5 ? pick(NAMES.cn2) : '');
+}
+$('#rollNames').onclick = () => { const t = $('#nameType').value; $('#nameOut').innerHTML = Array.from({ length: 10 }, () => `<span class="chip" style="font-size:15px;padding:3px 12px">${esc(genName(t))}</span>`).join(''); };
+let editingChar = null;
+function renderChars() {
+  const cs = P().characters;
+  $('#charCards').innerHTML = cs.length ? cs.map(c => `<div class="ccard" data-id="${c.id}"><div class="nm">${esc(c.name || 'ไม่มีชื่อ')}${c.nick ? ` <span class="muted">(${esc(c.nick)})</span>` : ''}</div><div><span class="chip">${esc(c.role || '')}</span>${c.age ? `<span class="chip">${esc(c.age)}</span>` : ''}${c.job ? `<span class="chip">${esc(c.job)}</span>` : ''}</div><div class="muted" style="margin-top:6px">${esc((c.personality || c.want || '').slice(0, 90))}</div></div>`).join('') : '<div class="muted">ยังไม่มีตัวละคร — กด "สร้างตัวละคร" หรือ "สุ่มตัวละครใหม่"</div>';
+}
+function openChar(c) {
+  editingChar = c;
+  $('#charForm').innerHTML = '<div class="grid g2" style="gap:0 14px">' + CHAR_FIELDS.map(([k, l, t, opts]) => {
+    const v = esc(c[k] || ''), full = t === 'area' ? 'style="grid-column:1/-1"' : '';
+    const input = t === 'area' ? `<textarea data-f="${k}" rows="2">${v}</textarea>` : t === 'select' ? `<select data-f="${k}">${opts.map(o => `<option ${o === c[k] ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input type="text" data-f="${k}" value="${v}">`;
+    return `<div ${full}><label>${l}${k === 'name' ? ' <button class="btn sm" id="rollCharName" type="button">🎲</button>' : ''}</label>${input}</div>`;
+  }).join('') + '</div>';
+  $('#rollCharName').onclick = () => { $('[data-f=name]').value = genName(Math.random() < .5 ? 'thai-f' : 'thai-m'); };
+  $('#aiCharOut').classList.remove('show');
+  $('#charModal').classList.add('show');
+}
+function readCharForm() { const o = {}; $$('#charForm [data-f]').forEach(el => o[el.dataset.f] = el.value); return o; }
+function randomFill(c, onlyEmpty = true) {
+  Object.keys(TRAITS).forEach(k => { if (!onlyEmpty || !c[k]) c[k] = k === 'personality' ? pickN(TRAITS[k], 2).join(', ') : pick(TRAITS[k]); });
+  if (!c.name) c.name = genName(Math.random() < .5 ? 'thai-f' : 'thai-m');
+  if (!c.age) c.age = String(16 + Math.floor(Math.random() * 50));
+  return c;
+}
+$('#newChar').onclick = () => openChar({ id: uid(), role: 'ตัวเอก' });
+$('#randChar').onclick = () => openChar(randomFill({ id: uid(), role: pick(CHAR_FIELDS[2][3]) }));
+$('#randTraits').onclick = () => { const c = randomFill(readCharForm()); Object.entries(c).forEach(([k, v]) => { const el = $(`#charForm [data-f="${k}"]`); if (el) el.value = v; }); };
+$('#charCards').onclick = e => { const el = e.target.closest('.ccard'); if (el) openChar(P().characters.find(c => c.id === el.dataset.id)); };
+$('#closeChar').onclick = () => $('#charModal').classList.remove('show');
+$('#saveChar').onclick = () => {
+  const data = readCharForm(); Object.assign(editingChar, data);
+  const cs = P().characters; if (!cs.includes(editingChar)) cs.push(editingChar);
+  save(); renderChars(); $('#charModal').classList.remove('show'); toast('บันทึกตัวละครแล้ว');
+};
+$('#delChar').onclick = () => { if (!confirm('ลบตัวละครนี้?')) return; P().characters = P().characters.filter(c => c !== editingChar); save(); renderChars(); $('#charModal').classList.remove('show'); };
+
+/* =====================================================================
+   PLOT
+   ===================================================================== */
+const TEMPLATES = {
+  three: { name: 'โครงสร้าง 3 องก์', desc: 'โครงสร้างคลาสสิก: ปูเรื่อง (25%) → เผชิญหน้า (50%) → คลี่คลาย (25%)', beats: [
+    ['setup', 'องก์ 1: ปูเรื่อง', 0, 'แนะนำตัวเอก โลกของเขา และสิ่งที่ขาดหายในชีวิต'],
+    ['inciting', 'เหตุการณ์จุดชนวน', 10, 'เหตุการณ์ที่ทำให้ชีวิตปกติเปลี่ยนไป'],
+    ['pp1', 'จุดหักเหที่ 1', 25, 'ตัวเอกตัดสินใจก้าวเข้าสู่ความขัดแย้ง ไม่มีทางย้อนกลับ'],
+    ['rising', 'องก์ 2: การเผชิญหน้า', 30, 'อุปสรรคทวีความรุนแรง ตัวเอกพยายามและล้มเหลว'],
+    ['mid', 'จุดกึ่งกลาง', 50, 'การเปิดเผยหรือพลิกผันที่เปลี่ยนเป้าหมาย/ความเข้าใจ'],
+    ['pp2', 'จุดหักเหที่ 2 (จุดต่ำสุด)', 75, 'ทุกอย่างดูเหมือนจบสิ้น ตัวเอกต้องค้นพบบางอย่างในตัวเอง'],
+    ['climax', 'องก์ 3: ไคลแมกซ์', 88, 'การเผชิญหน้าครั้งสุดท้ายกับปัญหาหลัก'],
+    ['resolution', 'บทสรุป', 97, 'โลกใหม่หลังการเปลี่ยนแปลง ตัวเอกเติบโตอย่างไร']] },
+  hero: { name: 'การเดินทางของวีรบุรุษ (Hero\'s Journey)', desc: '12 ขั้นตอนของ Christopher Vogler เหมาะกับแฟนตาซี ผจญภัย', beats: [
+    ['ordinary', 'โลกปกติ', 0, 'ชีวิตประจำวันของตัวเอกก่อนการผจญภัย'], ['call', 'เสียงเรียกสู่การผจญภัย', 8, 'ปัญหาหรือความท้าทายปรากฏขึ้น'],
+    ['refusal', 'การปฏิเสธ', 12, 'ตัวเอกลังเลหรือกลัว'], ['mentor', 'พบผู้ชี้ทาง', 17, 'ได้รับคำแนะนำ ของวิเศษ หรือกำลังใจ'],
+    ['threshold', 'ข้ามธรณีประตู', 25, 'ก้าวเข้าสู่โลกพิเศษ'], ['tests', 'บททดสอบ พันธมิตร ศัตรู', 35, 'เรียนรู้กฎของโลกใหม่'],
+    ['approach', 'เข้าใกล้ถ้ำลึก', 45, 'เตรียมพร้อมเผชิญอันตรายใหญ่'], ['ordeal', 'บททดสอบใหญ่', 55, 'เผชิญความตายหรือความกลัวที่ลึกที่สุด'],
+    ['reward', 'รางวัล', 65, 'ได้สิ่งที่ตามหา'], ['road', 'เส้นทางกลับ', 75, 'ผลที่ตามมาไล่ล่า ต้องเลือกกลับ'],
+    ['resurrection', 'การฟื้นคืน', 88, 'บททดสอบสุดท้าย ตัวเอกเปลี่ยนแปลงอย่างถาวร'], ['elixir', 'กลับพร้อมยาวิเศษ', 97, 'กลับสู่โลกเดิมพร้อมสิ่งที่ได้เรียนรู้']] },
+  cat: { name: 'Save the Cat! (15 จังหวะ)', desc: 'โครงสร้างของ Blake Snyder ระบุตำแหน่งจังหวะเป็น % ของเรื่อง ใช้ได้กับทุกแนว', beats: [
+    ['opening', 'ภาพเปิด', 0, 'ภาพแรกที่สะท้อนสภาพตัวเอกก่อนเปลี่ยน'], ['themeStated', 'ประกาศแก่นเรื่อง', 5, 'มีคนพูดถึงบทเรียนที่ตัวเอกต้องเรียนรู้'],
+    ['setupC', 'ปูพื้น', 6, 'แสดงโลก ตัวละคร และข้อบกพร่อง'], ['catalyst', 'ตัวเร่ง', 10, 'เหตุการณ์เปลี่ยนชีวิต'],
+    ['debate', 'ลังเล', 15, 'ตัวเอกชั่งใจว่าจะไปต่อหรือไม่'], ['break2', 'ก้าวสู่องก์ 2', 20, 'ตัดสินใจเข้าสู่โลกใหม่'],
+    ['bstory', 'เรื่องรอง (B Story)', 22, 'ความสัมพันธ์ที่จะสอนแก่นเรื่อง'], ['fun', 'สนุกและเกม', 30, 'คำสัญญาของพล็อต สิ่งที่ผู้อ่านอยากเห็น'],
+    ['midpoint', 'จุดกึ่งกลาง', 50, 'ชัยชนะหลอกหรือความพ่ายแพ้หลอก เดิมพันสูงขึ้น'], ['badguys', 'ศัตรูรุกคืบ', 55, 'แรงกดดันภายนอกและภายในเพิ่มขึ้น'],
+    ['allLost', 'ทุกอย่างพังทลาย', 75, 'จุดต่ำสุด มักมี "กลิ่นความตาย"'], ['darkNight', 'ค่ำคืนมืดมิดของจิตใจ', 78, 'ตัวเอกจมกับความสิ้นหวัง ก่อนเข้าใจ'],
+    ['break3', 'ก้าวสู่องก์ 3', 80, 'ค้นพบทางออกจากบทเรียน'], ['finale', 'ตอนจบ', 85, 'ลงมือด้วยตัวตนใหม่ เอาชนะ'],
+    ['final', 'ภาพปิด', 99, 'ภาพตรงข้ามกับภาพเปิด แสดงการเปลี่ยนแปลง']] },
+  kishotenketsu: { name: 'คิโชเท็นเค็ตสึ (4 ส่วน)', desc: 'โครงสร้างแบบเอเชียตะวันออก ไม่จำเป็นต้องมีความขัดแย้ง เน้นการพลิกมุมมอง', beats: [
+    ['ki', 'คิ — เกริ่นนำ', 0, 'แนะนำตัวละครและสถานการณ์'], ['sho', 'โช — พัฒนา', 25, 'ขยายเรื่องราว ลึกซึ้งขึ้น'],
+    ['ten', 'เท็น — พลิกผัน', 50, 'องค์ประกอบใหม่ที่ไม่คาดคิด'], ['ketsu', 'เค็ตสึ — สรุป', 75, 'ประสานทุกส่วนเข้าด้วยกัน เกิดความหมายใหม่']] },
+  freytag: { name: 'พีระมิดของไฟรทาก (5 ส่วน)', desc: 'โครงสร้างละครคลาสสิก เหมาะกับเรื่องโศกนาฏกรรมและดราม่า', beats: [
+    ['exposition', 'บทนำ', 0, 'ปูพื้นตัวละครและสถานการณ์'], ['risingF', 'การไต่ระดับความขัดแย้ง', 20, 'ปมขัดแย้งค่อย ๆ ซับซ้อน'],
+    ['climaxF', 'จุดสูงสุด', 50, 'จุดเปลี่ยนชะตาของตัวเอก'], ['falling', 'การคลี่คลาย', 70, 'ผลที่ตามมาจากจุดสูงสุด'], ['denouement', 'บทสรุป', 90, 'ปมทั้งหมดถูกคลาย']] },
+  seven: { name: 'โครงเรื่อง 7 จุด', desc: 'ของ Dan Wells — วางตอนจบก่อน แล้วย้อนกลับมาวางจุดเริ่ม', beats: [
+    ['hook', 'ตะขอ (Hook)', 0, 'สภาพเริ่มต้นที่ตรงข้ามกับตอนจบ'], ['turn1', 'จุดพลิกที่ 1', 15, 'เรื่องราวเริ่มเคลื่อน ตัวเอกพบความขัดแย้ง'],
+    ['pinch1', 'แรงบีบที่ 1', 33, 'ศัตรูแสดงพลัง บีบให้ตัวเอกลงมือ'], ['midS', 'จุดกึ่งกลาง', 50, 'ตัวเอกเปลี่ยนจากตั้งรับเป็นรุก'],
+    ['pinch2', 'แรงบีบที่ 2', 66, 'สูญเสียครั้งใหญ่ ทุกอย่างดูสิ้นหวัง'], ['turn2', 'จุดพลิกที่ 2', 80, 'ได้ชิ้นส่วนสุดท้ายที่ต้องใช้เพื่อชนะ'], ['resolutionS', 'คลี่คลาย', 95, 'ตอนจบ — ตรงข้ามกับ Hook']] }
+};
+const TL_COLORS = ['#8a3b2e', '#a14d34', '#b8603a', '#c4743f', '#b8863f', '#8f8a3f', '#5f8a4a', '#3f7f6a', '#3b6ea5', '#5a5ea8', '#7a4fa0', '#a0527a', '#8a3b5a', '#6b3b4a', '#4a3b3b'];
+function renderPlot() {
+  const p = P(), t = TEMPLATES[p.plot.template] || TEMPLATES.three;
+  $('#tplSel').innerHTML = Object.entries(TEMPLATES).map(([k, v]) => `<option value="${k}" ${k === p.plot.template ? 'selected' : ''}>${v.name}</option>`).join('');
+  $('#tplDesc').textContent = t.desc;
+  $('#timeline').innerHTML = t.beats.map((b, i) => `<div style="background:${TL_COLORS[i % TL_COLORS.length]}" title="${esc(b[1])} (${b[2]}%)">${i + 1}</div>`).join('');
+  const tw = totalWords();
+  $('#beats').innerHTML = t.beats.map(([k, n, pct, hint], i) => `<div class="beat"><div class="bh"><span>${i + 1}. ${esc(n)}</span><span class="pct">${pct}%${p.bookGoal ? ' · ~คำที่ ' + fmt(Math.round(p.bookGoal * pct / 100)) : ''}</span></div><div class="hint">${esc(hint)}</div><textarea data-beat="${k}" rows="2" placeholder="จะเกิดอะไรขึ้นในเรื่องของคุณ?">${esc(p.plot.beats[k] || '')}</textarea></div>`).join('');
+  $('#logline').value = p.plot.logline || ''; $('#theme').value = p.plot.theme || ''; $('#synopsis').value = p.plot.synopsis || '';
+  renderScenes();
+}
+$('#tplSel').onchange = e => { P().plot.template = e.target.value; save(); renderPlot(); };
+$('#beats').oninput = e => { const k = e.target.dataset.beat; if (k) { P().plot.beats[k] = e.target.value; save(); } };
+['logline', 'theme', 'synopsis'].forEach(k => $('#' + k).oninput = e => { P().plot[k] = e.target.value; save(); });
+function renderScenes() {
+  const sc = P().scenes, chars = P().characters;
+  $('#scenes').innerHTML = sc.length ? sc.map((s, i) => `<div class="scene" data-i="${i}"><div class="num">${i + 1}</div><div class="body">
+    <input type="text" data-s="title" value="${esc(s.title)}" placeholder="ชื่อฉาก" style="font-weight:700;margin-bottom:4px">
+    <textarea data-s="summary" rows="2" placeholder="เกิดอะไรขึ้น? เป้าหมาย ความขัดแย้ง ผลลัพธ์">${esc(s.summary)}</textarea>
+    <div class="row" style="margin-top:4px"><select data-s="pov" style="width:auto"><option value="">— มุมมอง (POV) —</option>${chars.map(c => `<option ${c.name === s.pov ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+    <select data-s="status" style="width:auto">${['วางแผน', 'กำลังเขียน', 'ร่างแรกเสร็จ', 'แก้ไขแล้ว'].map(o => `<option ${o === s.status ? 'selected' : ''}>${o}</option>`).join('')}</select>
+    <button class="btn sm" data-act="toCh">➜ สร้างเป็นบท</button></div></div>
+    <div class="ctl"><button class="btn sm" data-act="up">↑</button><button class="btn sm" data-act="down">↓</button><button class="btn sm danger" data-act="del">✕</button></div></div>`).join('') : '<div class="muted">ยังไม่มีฉาก</div>';
+}
+$('#addScene').onclick = () => { P().scenes.push({ id: uid(), title: '', summary: '', pov: '', status: 'วางแผน' }); save(); renderScenes(); };
+$('#scenes').oninput = e => { const el = e.target, d = el.closest('.scene'); if (!d || !el.dataset.s) return; P().scenes[+d.dataset.i][el.dataset.s] = el.value; save(); };
+$('#scenes').onchange = $('#scenes').oninput;
+$('#scenes').onclick = e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const i = +b.closest('.scene').dataset.i, sc = P().scenes;
+  if (b.dataset.act === 'del') { if (!confirm('ลบฉากนี้?')) return; sc.splice(i, 1); }
+  if (b.dataset.act === 'up' && i > 0) [sc[i - 1], sc[i]] = [sc[i], sc[i - 1]];
+  if (b.dataset.act === 'down' && i < sc.length - 1) [sc[i + 1], sc[i]] = [sc[i], sc[i + 1]];
+  if (b.dataset.act === 'toCh') {
+    const s = sc[i], p = P();
+    p.chapters.push({ id: uid(), title: s.title || ('บทที่ ' + (p.chapters.length + 1)), text: s.summary ? `[โครงฉาก: ${s.summary}]\n\n` : '' });
+    p.curCh = p.chapters.length - 1; save(); renderChapters(); loadChapter(); toast('สร้างบทใหม่ในหน้า "เขียน" แล้ว'); return;
+  }
+  save(); renderScenes();
+};
+
+/* =====================================================================
+   PROOFREADER — ตามหลักเกณฑ์ราชบัณฑิตยสถาน
+   ===================================================================== */
+// [คำที่เขียนผิด, คำที่ถูก, หมายเหตุ]
+const MISSPELL = [
+  ['กระเพรา', 'กะเพรา'], ['กระทันหัน', 'กะทันหัน'], ['กระทัดรัด', 'กะทัดรัด'], ['กังวาล', 'กังวาน'], ['กาละเทศะ', 'กาลเทศะ'], ['กฏ', 'กฎ', 'กฎ ใช้ ฎ ชฎา'],
+  ['เกล็ดความรู้', 'เกร็ดความรู้'], ['เกร็ดปลา', 'เกล็ดปลา'], ['เกษียน', 'เกษียณ'], ['เกมส์', 'เกม', 'คำทับศัพท์ไม่ต้องเติม ส์'], ['กฎเกณท์', 'กฎเกณฑ์'],
+  ['ขะมักขเม้น', 'ขะมักเขม้น'], ['เขม้นขมัก', 'ขะมักเขม้น'], ['คลินิค', 'คลินิก'], ['คำนวน', 'คำนวณ'], ['คลิ๊ก', 'คลิก'], ['เคี่ยวเข็น', 'เคี่ยวเข็ญ'],
+  ['เครื่องสำอางค์', 'เครื่องสำอาง'], ['ฆาตรกรรม', 'ฆาตกรรม'], ['ฆาตรกร', 'ฆาตกร'], ['จราจล', 'จลาจล'], ['จักรพรรดิ์', 'จักรพรรดิ'], ['ช็อคโกแลต', 'ช็อกโกแลต'],
+  ['ช๊อกโกแลต', 'ช็อกโกแลต'], ['ช็อค', 'ช็อก'], ['ซีรี่ส์', 'ซีรีส์'], ['ซีรี่ย์', 'ซีรีส์'], ['ดอกจันทร์', 'ดอกจัน'], ['ทะแยง', 'ทแยง'], ['ทรมาณ', 'ทรมาน'],
+  ['ทูลหัว', 'ทูนหัว'], ['ทะเลสาป', 'ทะเลสาบ'], ['ธุระกรรม', 'ธุรกรรม'], ['นานับประการ', 'นานัปการ'], ['บรรทัดฐาณ', 'บรรทัดฐาน'], ['บังสกุล', 'บังสุกุล'],
+  ['บิณฑบาตร', 'บิณฑบาต'], ['บุคลิค', 'บุคลิก'], ['ปรากฎ', 'ปรากฏ', 'ปรากฏ ใช้ ฏ ปฏัก'], ['ปฏิสังขร', 'ปฏิสังขรณ์'], ['ประนีประนอม', 'ประนีประนอม'],
+  ['ประณีประนอม', 'ประนีประนอม'], ['ปิคนิค', 'ปิกนิก'], ['ผลัดวันประกันพรุ่ง', 'ผัดวันประกันพรุ่ง'], ['ผาสุข', 'ผาสุก'], ['ผลลัพท์', 'ผลลัพธ์'],
+  ['พยาบาธ', 'พยาบาท'], ['พิศดาร', 'พิสดาร'], ['โดยพละการ', 'โดยพลการ'], ['เพชรฆาต', 'เพชฌฆาต'], ['ฟังก์ชั่น', 'ฟังก์ชัน'], ['ภาพยนต์', 'ภาพยนตร์'],
+  ['มัฆนายก', 'มัคนายก'], ['มาตราฐาน', 'มาตรฐาน'], ['มุขตลก', 'มุกตลก'], ['รสชาด', 'รสชาติ'], ['ลายเซ็นต์', 'ลายเซ็น'], ['เซ็นต์ชื่อ', 'เซ็นชื่อ'],
+  ['ศรีษะ', 'ศีรษะ'], ['สังเกตุ', 'สังเกต'], ['สัปปะรด', 'สับปะรด'], ['สาบแช่ง', 'สาปแช่ง'], ['สีสรร', 'สีสัน'], ['สัญญลักษณ์', 'สัญลักษณ์'],
+  ['สถิตย์', 'สถิต'], ['อนุญาติ', 'อนุญาต'], ['อนุเสาวรีย์', 'อนุสาวรีย์'], ['อัฒจรรย์', 'อัฒจันทร์'], ['อาเพส', 'อาเพศ'], ['โอกาศ', 'โอกาส'],
+  ['ไอศครีม', 'ไอศกรีม'], ['อุปภัมภ์', 'อุปถัมภ์'], ['ไวยกรณ์', 'ไวยากรณ์'], ['โล่ห์', 'โล่'], ['เท่ห์', 'เท่'], ['แก๊งค์', 'แก๊ง'], ['แกงค์', 'แก๊ง'],
+  ['คุ้กกี้', 'คุกกี้'], ['อีเมล์', 'อีเมล'], ['เว็บไซท์', 'เว็บไซต์'], ['เว็บไซด์', 'เว็บไซต์'], ['เฟซบุ๊ค', 'เฟซบุ๊ก'], ['เฟสบุ๊ค', 'เฟซบุ๊ก'], ['เฟสบุ๊ก', 'เฟซบุ๊ก'],
+  ['แอพพลิเคชั่น', 'แอปพลิเคชัน'], ['แอปพลิเคชั่น', 'แอปพลิเคชัน'], ['แอพ', 'แอป'], ['อัพเดท', 'อัปเดต'], ['อัพเดต', 'อัปเดต'], ['อัพโหลด', 'อัปโหลด'],
+  ['โน๊ต', 'โน้ต'], ['โน้ตบุ๊ค', 'โน้ตบุ๊ก'], ['โปรเจค', 'โปรเจกต์'], ['โปรเจ็ค', 'โปรเจกต์'], ['ลิสต์', 'ลิสต์'], ['เทคโนโลยี่', 'เทคโนโลยี'],
+  ['ออฟฟิส', 'ออฟฟิศ'], ['เอ็กซเรย์', 'เอกซเรย์'], ['เอ็กซ์เรย์', 'เอกซเรย์'], ['ไลค์', 'ไลก์'], ['แท็กซี่', 'แท็กซี่'], ['ช็อปปิ้ง', 'ช็อปปิง'], ['ช้อปปิ้ง', 'ช็อปปิง'],
+  ['คอมเม้นท์', 'คอมเมนต์'], ['คอมเม้นต์', 'คอมเมนต์'], ['ซีเรียส', 'ซีเรียส'], ['แฟนตาซี่', 'แฟนตาซี'], 
+  ['นะค่ะ', 'นะคะ', 'คำลงท้ายประโยคบอกเล่า/ขอร้องท้าย "นะ" ใช้ "คะ"'], ['ไหมค่ะ', 'ไหมคะ', 'ประโยคคำถามใช้ "คะ"'], ['มั้ยค่ะ', 'มั้ยคะ', 'ประโยคคำถามใช้ "คะ"'],
+  ['หรือเปล่าค่ะ', 'หรือเปล่าคะ', 'ประโยคคำถามใช้ "คะ"'], ['ใช่ไหมค่ะ', 'ใช่ไหมคะ', 'ประโยคคำถามใช้ "คะ"'], ['อะไรค่ะ', 'อะไรคะ', 'ประโยคคำถามใช้ "คะ"'],
+  ['ที่ไหนค่ะ', 'ที่ไหนคะ', 'ประโยคคำถามใช้ "คะ"'], ['เหรอค่ะ', 'เหรอคะ', 'ประโยคคำถามใช้ "คะ"'], ['ขอบคุณคะ', 'ขอบคุณค่ะ', 'ประโยคบอกเล่าใช้ "ค่ะ"'],
+  ['สวัสดีคะ', 'สวัสดีค่ะ', 'ประโยคบอกเล่าใช้ "ค่ะ"'], ['ขอโทษคะ', 'ขอโทษค่ะ', 'ประโยคบอกเล่าใช้ "ค่ะ"'], 
+  ['ลำใย', 'ลำไย'], ['ไอศกรีม', 'ไอศกรีม'], ['อนาถา', 'อนาถา'], ['ปะติดปะต่อ', 'ปะติดปะต่อ'],
+  ['กงเกวียนกำเกียน', 'กงเกวียนกำเกวียน'], ['ตะเกียกตะกาย', 'ตะเกียกตะกาย'], ['ตะกาย', 'ตะกาย'], ['พังทะลาย', 'พังทลาย'], 
+  ['อัศจรรย์ใจ', 'อัศจรรย์ใจ'], ['อัศจรรณ์', 'อัศจรรย์'], ['ปราถนา', 'ปรารถนา'], ['ปรารถณา', 'ปรารถนา'], ['ผัดไท', 'ผัดไทย'], ['เหลือบตา', 'เหลือบตา'],
+  ['สะอาดสอ้าน', 'สะอาดสะอ้าน'], ['ทำนุบำรุง', 'ทำนุบำรุง'], ['ทะนุบำรุง', 'ทำนุบำรุง'], ['จระเข้', 'จระเข้'], ['จรเข้', 'จระเข้'], ['ฉะเพาะ', 'เฉพาะ'],
+  ['เฉพาะะ', 'เฉพาะ'], ['ถั่วพู', 'ถั่วพู'], ['บาตรพระ', 'บาตรพระ'], ['บิดพริ้ว', 'บิดพลิ้ว'], ['ผลิดอก', 'ผลิดอก'], ['พิถีพิถัน', 'พิถีพิถัน'],
+  ['มัจฉา', 'มัจฉา'], ['เยอะแยะ', 'เยอะแยะ'], ['ริดรอน', 'ลิดรอน'], ['ลิดลอน', 'ลิดรอน'], ['เลือนลาง', 'เลือนราง'], ['วิ่งเปี้ยว', 'วิ่งเปี้ยว'],
+  ['สะกดจิตต์', 'สะกดจิต'], ['หยิบหย่ง', 'หยิบโหย่ง'], ['อะลุ่มอล่วย', 'อะลุ้มอล่วย'], ['อะลุ้มอะล่วย', 'อะลุ้มอล่วย'], ['อลหม่าน', 'อลหม่าน'], ['อาสัญ', 'อาสัญ'],
+  ['ใบกระเพรา', 'ใบกะเพรา'], ['กระเทย', 'กะเทย'], ['กระทะ', 'กระทะ'], ['คลุกคลีตีโมง', 'คลุกคลีตีโมง'], ['ฉนั้น', 'ฉะนั้น'], ['ฉนี้', 'ฉะนี้'],
+  ['เหม็นสาป', 'เหม็นสาบ'], ['สาบสูญ', 'สาบสูญ'], ['ปลาเก๋า', 'ปลาเก๋า'], ['เซ็ง', 'เซ็ง'], ['ผูกพันธ์', 'ผูกพัน'], ['ผูกพันธ์ุ', 'ผูกพัน'],
+  ['สัมพันธภาพ', 'สัมพันธภาพ'], ['เบญจเพศ', 'เบญจเพส'], ['ร่ำรวย', 'ร่ำรวย'], ['รำคาน', 'รำคาญ'], ['ละเอียดลออ', 'ละเอียดลออ'], ['ลูกเกต', 'ลูกเกด'],
+  ['คะยั้นคะยอ', 'คะยั้นคะยอ'], ['ข้าวเหนียวมูล', 'ข้าวเหนียวมูน'], ['น้ำมันก๊าซ', 'น้ำมันก๊าด'], ['เบรค', 'เบรก'], ['โบนัส', 'โบนัส'], ['ฟิล์ม', 'ฟิล์ม'],
+  ['ผัดผ่อน', 'ผัดผ่อน'], ['เผอิญ', 'เผอิญ'], ['ผเอิญ', 'เผอิญ'], ['บังเอิน', 'บังเอิญ'], ['โครงการณ์', 'โครงการ'], ['ประสบการ ', 'ประสบการณ์ '],
+  ['ศักดิ์ศรีย์', 'ศักดิ์ศรี'], ['ภูมิฐาณ', 'ภูมิฐาน'], ['ไต่สวน', 'ไต่สวน'], ['ใต่สวน', 'ไต่สวน'], ['ปฎิบัติ', 'ปฏิบัติ'], ['ปฎิเสธ', 'ปฏิเสธ'], ['ปฏิเสษ', 'ปฏิเสธ'],
+  ['ปฎิกิริยา', 'ปฏิกิริยา'], ['ปฏิกริยา', 'ปฏิกิริยา'], ['กฏหมาย', 'กฎหมาย'], ['อิดโรย', 'อิดโรย'], ['อิสระภาพ', 'อิสรภาพ'], ['อนุมัติ', 'อนุมัติ'], ['อนุมัต', 'อนุมัติ'],
+  ['ทรราช', 'ทรราช'], ['ทรราชย์', 'ทรราช'], ['ประวัติศาสต์', 'ประวัติศาสตร์'], ['ไม่ได้ยิน', 'ไม่ได้ยิน'], ['เงินเดือนขึ้น', 'เงินเดือนขึ้น'],
+].filter(([w, r]) => w !== r);
+const CORRECT_WORDS = [...new Set([...MISSPELL.map(m => m[1].trim()), 'ปรากฏ', 'ปฏิสังขรณ์', 'ประสบการณ์', 'ช็อกโกแลต', 'แอปพลิเคชัน', 'ปฏิบัติ', 'ปฏิเสธ', 'ปฏิกิริยา', 'อนุญาต', 'ทลาย', 'กะทันหัน'])];
+// พยัญชนะอักษรต่ำ (ไม่ใช้ไม้ตรี/ไม้จัตวาในคำไทยแท้)
+const LOW = 'คฅฆงชซฌญฑฒณทธนพฟภมยรลวฬฮ';
+const PROOF_RULES = [
+  // ----- ลำดับอักขระ / พิมพ์ผิด -----
+  { re: /เเ/g, level: 'error', msg: 'สระเอสองตัวติดกัน ควรใช้สระแอ (แ)', fix: () => 'แ' },
+  { re: /ํ([่-๋]?)า/g, level: 'error', msg: 'นิคหิต (ํ) + สระอา ควรพิมพ์เป็นสระอำ (ำ)', fix: m => m.slice(1, -1) + 'ำ' },
+  { re: /([่-๋])([ัิ-ู็])/g, level: 'error', msg: 'ลำดับพิมพ์ผิด: วรรณยุกต์ต้องอยู่หลังสระบน/ล่าง (อาจแสดงผลผิดหรือค้นหาไม่เจอ)', fix: (m, a, b) => b + a },
+  { re: /([ัิ-ฺ็-๎])\1+/g, level: 'error', msg: 'สระหรือวรรณยุกต์ซ้ำ', fix: (m, a) => a },
+  { re: /[่-๋][่-๋]+/g, level: 'error', msg: 'มีวรรณยุกต์มากกว่าหนึ่งตัวบนพยัญชนะเดียว', fix: m => m[m.length - 1] },
+  { re: new RegExp(`([${LOW}])([\\u0E31\\u0E34-\\u0E39]?)([\\u0E4A\\u0E4B])`, 'g'), skip: (m, idx, text) => { const prev = text[idx - 1] || ''; return prev === 'ห' || prev === 'อ' || ('รลว'.includes(m[0]) && /[ก-ฮ]/.test(prev)); }, level: 'warning', msg: 'อักษรต่ำไม่ใช้ไม้ตรี (๊) หรือไม้จัตวา (๋) ตามหลักการผันวรรณยุกต์ (ยกเว้นคำเลียนเสียง/คำทับศัพท์บางคำ)' },
+  { re: /([ก-ฮ])\1{3,}/g, level: 'info', msg: 'พยัญชนะซ้ำหลายตัว (ลากเสียง) — ไม่เป็นทางการ เหมาะเฉพาะบทพูดเชิงสไตล์' },
+  // ----- ไม้ยมก (ๆ) -----
+  { re: /([\u0E01-\u0E45\u0E47-\u0E4F])ๆ/g, level: 'warning', msg: 'ไม้ยมก: ราชบัณฑิตยสถานกำหนดให้เว้นวรรคหน้าไม้ยมก เช่น "เด็ก ๆ"', fix: (m, a) => a + ' ๆ' },
+  { re: /ๆ(?=[ก-ฮเแโใไ])/g, level: 'warning', msg: 'ไม้ยมก: ควรเว้นวรรคหลังไม้ยมก', fix: () => 'ๆ ' },
+  { re: /ๆ\s*ๆ/g, level: 'error', msg: 'ไม้ยมกซ้ำ — ใช้ ๆ เพียงตัวเดียว', fix: () => 'ๆ' },
+  { re: /^[ \t]*ๆ/gm, level: 'error', msg: 'ห้ามขึ้นต้นบรรทัดหรือข้อความด้วยไม้ยมก' },
+  // ----- ไปยาลน้อย / ไปยาลใหญ่ -----
+  { re: /[ \t]+ฯ(?!ล)/g, level: 'warning', msg: 'ไปยาลน้อย (ฯ) ต้องเขียนชิดคำหน้า เช่น "กรุงเทพฯ"', fix: () => 'ฯ' },
+  { re: /([^\s])ฯลฯ/g, level: 'warning', msg: 'ไปยาลใหญ่ (ฯลฯ) ควรเว้นวรรคหน้า', fix: (m, a) => a + ' ฯลฯ' },
+  { re: /ฯ\s+ล\s*ฯ|ฯ\s*ล\s+ฯ/g, level: 'error', msg: 'ไปยาลใหญ่ต้องเขียนติดกันเป็น "ฯลฯ"', fix: () => 'ฯลฯ' },
+  // ----- การเว้นวรรค -----
+  { re: /(?<=\S)[ \t]{2,}(?=\S)/g, level: 'warning', msg: 'เว้นวรรคซ้อน (ช่องว่างมากกว่าหนึ่ง)', fix: () => ' ' },
+  { re: /[ \t]+$/gm, level: 'info', msg: 'มีช่องว่างเกินท้ายบรรทัด', fix: () => '' },
+  { re: /[ \t]+([?!])/g, level: 'warning', msg: 'ปรัศนี (?) และอัศเจรีย์ (!) ให้เขียนชิดข้อความข้างหน้า', fix: (m, a) => a },
+  { re: /([?!])(?=[ก-ฮเแโใไ])/g, level: 'warning', msg: 'ควรเว้นวรรคหลังปรัศนี (?) หรืออัศเจรีย์ (!)', fix: (m, a) => a + ' ' },
+  { re: /[?!]{2,}/g, level: 'info', msg: 'ราชบัณฑิตยสถาน: ใช้ ? หรือ ! เพียงตัวเดียว (การซ้อนหลายตัวเหมาะเฉพาะงานเขียนไม่เป็นทางการ)', fix: m => m[0] },
+  { re: /\.{4,}|…{2,}/g, level: 'info', msg: 'จุดไข่ปลาควรใช้ 3 จุด (...) หรือ "…"', fix: () => '...' },
+  { re: /[ \t]+,/g, level: 'warning', msg: 'จุลภาค (,) ต้องเขียนชิดข้อความข้างหน้า', fix: () => ',' },
+  { re: /,(?=[^\s\d"”'’)\]])/g, level: 'warning', msg: 'ควรเว้นวรรคหลังจุลภาค (,)', fix: () => ', ' },
+  // ----- วงเล็บ -----
+  { re: /\([ \t]+/g, level: 'warning', msg: 'ข้อความในวงเล็บต้องเขียนชิดวงเล็บเปิด', fix: () => '(' },
+  { re: /[ \t]+\)/g, level: 'warning', msg: 'ข้อความในวงเล็บต้องเขียนชิดวงเล็บปิด', fix: () => ')' },
+  { re: /([ก-๙])\(/g, level: 'warning', msg: 'ควรเว้นวรรคหน้าวงเล็บเปิด', fix: (m, a) => a + ' (' },
+  { re: /\)(?=[ก-ฮเแโใไ])/g, level: 'warning', msg: 'ควรเว้นวรรคหลังวงเล็บปิด', fix: () => ') ' },
+  // ----- อัญประกาศ -----
+  { re: /“[ \t]+/g, level: 'warning', msg: 'ข้อความในอัญประกาศต้องชิดเครื่องหมายเปิด', fix: () => '“' },
+  { re: /[ \t]+”/g, level: 'warning', msg: 'ข้อความในอัญประกาศต้องชิดเครื่องหมายปิด', fix: () => '”' },
+];
+function proofCheck(text) {
+  const issues = [];
+  // คำที่มักเขียนผิด
+  for (const [wrong, right, note] of MISSPELL) {
+    // คำถูกทุกคำที่มีคำผิดนี้อยู่ข้างใน (เช่น "ปฏิสังขร" อยู่ใน "ปฏิสังขรณ์", "กฏ" อยู่ใน "ปรากฏ")
+    const containers = CORRECT_WORDS.filter(c => c.includes(wrong));
+    let i = -1;
+    while ((i = text.indexOf(wrong, i + 1)) !== -1) {
+      let inside = false;
+      for (const c of containers) {
+        let k = c.indexOf(wrong);
+        while (k !== -1 && !inside) { if (text.startsWith(c, i - k)) inside = true; k = c.indexOf(wrong, k + 1); }
+        if (inside) break;
+      }
+      if (inside) continue;
+      issues.push({ start: i, end: i + wrong.length, level: 'error', msg: `เขียนผิด: "${wrong}" → ที่ถูกคือ "${right}"` + (note ? ` (${note})` : ''), fix: right, kind: 'spell' });
+    }
+  }
+  for (const r of PROOF_RULES) {
+    r.re.lastIndex = 0; let m;
+    while ((m = r.re.exec(text))) {
+      if (m[0].length === 0) { r.re.lastIndex++; continue; }
+      if (r.skip && r.skip(m[0], m.index, text)) continue;
+      issues.push({ start: m.index, end: m.index + m[0].length, level: r.level, msg: r.msg, fix: r.fix ? r.fix(...m) : null, kind: 'rule' });
+    }
+  }
+  // วงเล็บและอัญประกาศไม่ครบคู่
+  const pairCheck = (open, close, name) => {
+    const stack = [];
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === open) stack.push(i);
+      else if (text[i] === close) { if (stack.length) stack.pop(); else issues.push({ start: i, end: i + 1, level: 'error', msg: `${name}ปิดโดยไม่มีเครื่องหมายเปิด`, fix: null }); }
+    }
+    stack.forEach(i => issues.push({ start: i, end: i + 1, level: 'error', msg: `${name}เปิดแต่ไม่มีเครื่องหมายปิด`, fix: null }));
+  };
+  pairCheck('(', ')', 'วงเล็บ'); pairCheck('“', '”', 'อัญประกาศ');
+  // อัญประกาศแบบตรง " ต้องเป็นคู่ในแต่ละย่อหน้า
+  let pos = 0;
+  text.split('\n').forEach(line => {
+    const qs = [...line.matchAll(/"/g)];
+    if (qs.length % 2) { const q = qs[qs.length - 1].index + pos; issues.push({ start: q, end: q + 1, level: 'warning', msg: 'อัญประกาศ (") ในย่อหน้านี้ไม่ครบคู่', fix: null }); }
+    pos += line.length + 1;
+  });
+  // เรียงลำดับและตัดที่ซ้อนกัน (เก็บอันที่เจอก่อนและร้ายแรงกว่า)
+  const rank = { error: 0, warning: 1, info: 2 };
+  issues.sort((a, b) => a.start - b.start || rank[a.level] - rank[b.level] || (b.end - b.start) - (a.end - a.start));
+  const out = []; let lastEnd = -1;
+  for (const it of issues) { if (it.start < lastEnd) continue; out.push(it); lastEnd = it.end; }
+  return out;
+}
+let proofIssues = [];
+function runProof() {
+  const text = $('#proofIn').value, showInfo = $('#showInfo').checked;
+  proofIssues = proofCheck(text).filter(i => showInfo || i.level !== 'info');
+  let html = '', p = 0;
+  proofIssues.forEach((it, n) => { html += esc(text.slice(p, it.start)) + `<mark class="${it.level}" data-n="${n}" title="${esc(it.msg)}">${esc(text.slice(it.start, it.end)).replace(/ /g, '·').replace(/\t/g, '→') || '¶'}</mark>`; p = it.end; });
+  html += esc(text.slice(p));
+  $('#proofView').innerHTML = html || '<span class="muted">ไม่มีข้อความ</span>';
+  const c = { error: 0, warning: 0, info: 0 }; proofIssues.forEach(i => c[i.level]++);
+  $('#issueHead').textContent = `รายการที่พบ — ผิด ${c.error} · ควรแก้ ${c.warning} · แนะนำ ${c.info}`;
+  $('#issues').innerHTML = proofIssues.length ? proofIssues.map((it, n) => {
+    const ctx = text.slice(Math.max(0, it.start - 12), it.end + 12).replace(/\n/g, ' ');
+    return `<div class="issue" data-n="${n}"><span class="lv ${it.level}"></span><div style="flex:1"><div>${esc(it.msg)}</div><div class="muted">…${esc(ctx)}…</div></div>${it.fix !== null && it.fix !== undefined ? `<button class="btn sm" data-fix="${n}">แก้</button>` : ''}</div>`;
+  }).join('') : '<div class="muted" style="padding:10px">✅ ไม่พบข้อผิดพลาดตามกฎที่ตรวจได้</div>';
+}
+function applyFixes(list) {
+  let text = $('#proofIn').value;
+  [...list].sort((a, b) => b.start - a.start).forEach(it => { text = text.slice(0, it.start) + it.fix + text.slice(it.end); });
+  $('#proofIn').value = text; runProof();
+}
+$('#runProof').onclick = runProof;
+$('#showInfo').onchange = runProof;
+$('#fixAll').onclick = () => {
+  // วนหลายรอบ เพราะบางจุดมีหลายกฎซ้อนกัน (เช่น เว้นวรรคทั้งหน้าและหลังไม้ยมก)
+  let total = 0;
+  for (let pass = 0; pass < 6; pass++) {
+    runProof();
+    const f = proofIssues.filter(i => i.fix !== null && i.fix !== undefined);
+    if (!f.length) break;
+    applyFixes(f); total += f.length;
+  }
+  toast(total ? `แก้ไข ${total} จุดแล้ว` : 'ไม่มีรายการที่แก้อัตโนมัติได้');
+};
+$('#issues').onclick = e => {
+  if (e.target.dataset.fix) { applyFixes([proofIssues[+e.target.dataset.fix]]); return; }
+  const row = e.target.closest('.issue'); if (!row) return;
+  const m = $(`#proofView mark[data-n="${row.dataset.n}"]`); if (m) { m.scrollIntoView({ block: 'center', behavior: 'smooth' }); m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1200); }
+};
+$('#proofView').onclick = e => {
+  const m = e.target.closest('mark'); if (!m) return;
+  const row = $(`#issues .issue[data-n="${m.dataset.n}"]`); if (row) { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); row.style.background = 'var(--line)'; setTimeout(() => row.style.background = '', 1200); }
+};
+$('#pullCh').onclick = () => { $('#proofIn').value = CH().text; runProof(); toast('ดึงข้อความจาก "' + CH().title + '"'); };
+$('#pushCh').onclick = () => { if (!confirm(`บันทึกข้อความนี้ทับ "${CH().title}"?`)) return; CH().text = $('#proofIn').value; save(true); loadChapter(); renderChapters(); toast('บันทึกกลับไปที่บทแล้ว'); };
+
+/* =====================================================================
+   AI (Claude) — optional, via official Anthropic SDK loaded on demand
+   ===================================================================== */
+let AnthropicSDK = null;
+async function getClient() {
+  const key = S.settings.apiKey.trim();
+  if (!key) { toast('กรุณาใส่ API key ในหน้า "ตั้งค่า" ก่อน'); $('[data-tab=settings]').click(); throw new Error('no-key'); }
+  if (!AnthropicSDK) AnthropicSDK = (await import('https://esm.sh/@anthropic-ai/sdk')).default;
+  return new AnthropicSDK({ apiKey: key, dangerouslyAllowBrowser: true });
+}
+const SYS = `คุณคือบรรณาธิการและผู้ช่วยนักเขียนนิยายภาษาไทยมืออาชีพ ตอบเป็นภาษาไทยที่สละสลวย ถูกต้องตามหลักราชบัณฑิตยสถาน
+ให้คำแนะนำที่เฉพาะเจาะจง สร้างสรรค์ และนำไปใช้ได้จริง เคารพเสียงและสไตล์ของผู้เขียน ไม่ต้องเกริ่นนำยาว ใช้หัวข้อและรายการให้อ่านง่าย (ข้อความธรรมดา ไม่ใช้ Markdown ตาราง)`;
+function projectContext() {
+  const p = P(), pl = p.plot;
+  let s = `ข้อมูลเรื่อง: "${p.title}"` + (p.genre ? ` แนว ${p.genre}` : '');
+  if (pl.logline) s += `\nLogline: ${pl.logline}`;
+  if (pl.theme) s += `\nแก่นเรื่อง: ${pl.theme}`;
+  if (pl.synopsis) s += `\nเรื่องย่อ: ${pl.synopsis.slice(0, 1500)}`;
+  if (p.characters.length) s += '\nตัวละคร: ' + p.characters.slice(0, 12).map(c => `${c.name}${c.role ? ' (' + c.role + ')' : ''}${c.personality ? ' — ' + c.personality : ''}`).join('; ');
+  return s;
+}
+async function aiRun(outSel, prompt, { btn, maxTokens = 8000 } = {}) {
+  const out = $(outSel);
+  let client; try { client = await getClient(); } catch (e) { if (e.message !== 'no-key') { out.classList.add('show'); out.textContent = '⚠️ โหลดไลบรารี AI ไม่สำเร็จ (ต้องเชื่อมต่ออินเทอร์เน็ต): ' + e.message; } return null; }
+  out.classList.add('show'); out.textContent = '⏳ กำลังคิด...';
+  if (btn) btn.disabled = true;
+  const model = S.settings.model;
+  const params = {
+    model, max_tokens: maxTokens, system: SYS,
+    output_config: { effort: S.settings.effort || 'medium' },
+    messages: [{ role: 'user', content: prompt }]
+  };
+  try {
+    let stream;
+    if (model === 'claude-haiku-5-5') {
+      stream = client.messages.stream(params);
+    } else {
+      // เปิด server-side fallback: ถ้าโมเดลปฏิเสธคำขอ (เช่น เนื้อหานิยายที่มีความรุนแรง) API จะลองโมเดลสำรองให้อัตโนมัติ
+      stream = client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
+    }
+    let text = '';
+    for await (const ev of stream) {
+      if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') { text += ev.delta.text; out.textContent = text; }
+    }
+    const msg = await stream.finalMessage();
+    if (msg.stop_reason === 'refusal') out.textContent = (text ? text + '\n\n' : '') + '⚠️ โมเดลปฏิเสธคำขอนี้ ลองปรับถ้อยคำแล้วถามใหม่';
+    else if (msg.stop_reason === 'max_tokens') out.textContent = text + '\n\n… (คำตอบถูกตัดเพราะยาวเกินกำหนด)';
+    return out.textContent;
+  } catch (e) {
+    const st = e && e.status;
+    out.textContent = '⚠️ ' + (st === 401 ? 'API key ไม่ถูกต้อง' : st === 429 ? 'เรียกใช้ถี่เกินไป กรุณารอสักครู่' : st === 529 || st === 503 ? 'เซิร์ฟเวอร์ไม่ว่าง ลองใหม่อีกครั้ง' : 'เกิดข้อผิดพลาด: ' + (e.message || e));
+    return null;
+  } finally { if (btn) btn.disabled = false; }
+}
+$('#aiExpandIdea').onclick = e => aiRun('#aiIdeaOut', `ต่อยอดไอเดียนิยายนี้ให้เป็นแนวคิดเรื่องที่น่าสนใจ:\n${ideaText()}\nแนวเรื่อง: ${$('#genreSel').value}\n\nขอ: 1) Logline 1 ประโยค 2) ชื่อเรื่องที่เป็นไปได้ 3 ชื่อ 3) เรื่องย่อสั้น ๆ 1 ย่อหน้า 4) ฉากสำคัญที่น่าจดจำ 3 ฉาก 5) ข้อควรระวังไม่ให้เรื่องซ้ำซาก`, { btn: e.target });
+let lastFree = '';
+$('#aiFreeBtn').onclick = async e => { const q = $('#aiFree').value.trim(); if (!q) return toast('พิมพ์คำถามก่อน'); lastFree = await aiRun('#aiFreeOut', projectContext() + '\n\nคำขอของผู้เขียน: ' + q, { btn: e.target }) || ''; };
+$('#aiFreeSave').onclick = () => lastFree ? addIdea(lastFree, 'AI') : toast('ยังไม่มีคำตอบ');
+$('#aiChar').onclick = e => {
+  const c = readCharForm();
+  const desc = CHAR_FIELDS.filter(([k]) => c[k]).map(([k, l]) => `${l}: ${c[k]}`).join('\n');
+  aiRun('#aiCharOut', projectContext() + `\n\nช่วยพัฒนาตัวละครนี้ให้มีมิติและน่าจดจำ:\n${desc || '(ยังไม่มีข้อมูล ให้สร้างใหม่ทั้งหมด)'}\n\nขอ: ภูมิหลังที่อธิบายนิสัยและความกลัว, ความขัดแย้งภายใน, ความต้องการ vs สิ่งที่จำเป็น, พัฒนาการตลอดเรื่อง, วิธีพูด/ภาษาที่ใช้ พร้อมตัวอย่างบทพูด 3 ประโยค, และรายละเอียดเล็ก ๆ ที่ทำให้ดูเป็นคนจริง`, { btn: e.target });
+};
+$('#aiPlot').onclick = e => {
+  const p = P(), t = TEMPLATES[p.plot.template];
+  const filled = t.beats.map(([k, n]) => `- ${n}: ${p.plot.beats[k] || '(ว่าง)'}`).join('\n');
+  aiRun('#aiPlotOut', projectContext() + `\n\nช่วยร่างโครงเรื่องตามโครงสร้าง "${t.name}" ให้ครบทุกจังหวะ ถ้าผู้เขียนเขียนไว้แล้วให้คงไว้และขยายต่อ ช่องที่ว่างให้เสนอ 1-2 ทางเลือก และชี้จุดที่ตรรกะเรื่องอาจไม่แน่น:\n${filled}`, { btn: e.target });
+};
+$('#aiProof').onclick = e => {
+  const t = $('#proofIn').value.trim(); if (!t) return toast('ใส่ข้อความก่อน');
+  if (t.length > 30000) return toast('ข้อความยาวเกินไป กรุณาตรวจทีละช่วง (ไม่เกิน 30,000 ตัวอักษร)');
+  aiRun('#aiProofOut', `ตรวจข้อความนิยายต่อไปนี้อย่างละเอียดตามหลักเกณฑ์ของราชบัณฑิตยสถาน (พจนานุกรมฉบับราชบัณฑิตยสถาน, หลักเกณฑ์การใช้เครื่องหมายวรรคตอน, หลักเกณฑ์การเว้นวรรค, หลักเกณฑ์การทับศัพท์):
+1) คำสะกดผิด 2) เครื่องหมายวรรคตอนและการเว้นวรรค 3) คำทับศัพท์ที่ไม่ตรงหลักเกณฑ์ 4) คำ "คะ/ค่ะ" "นะคะ" และคำลงท้ายที่ใช้ผิด 5) ประโยคกำกวมหรือคำซ้ำซาก
+แสดงผลเป็นรายการ: "ข้อความเดิม" → "ข้อเสนอแก้ไข" — เหตุผลสั้น ๆ
+ห้ามแก้สไตล์ภาษาพูดในบทสนทนาที่ผู้เขียนตั้งใจ เว้นแต่สะกดผิดจริง
+
+ข้อความ:
+"""
+${t}
+"""`, { btn: e.target, maxTokens: 16000 });
+};
+
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+function renderSettings() {
+  const s = S.settings;
+  $('#apiKey').value = s.apiKey; $('#aiModel').value = s.model; $('#aiEffort').value = s.effort; $('#wpm').value = s.wpm; $('#wpp').value = s.wpp;
+  $('#dailyGoal').value = P().dailyGoal; $('#bookGoal').value = P().bookGoal;
+}
+$('#apiKey').oninput = e => { S.settings.apiKey = e.target.value.trim(); save(); };
+$('#aiModel').onchange = e => { S.settings.model = e.target.value; save(); };
+$('#aiEffort').onchange = e => { S.settings.effort = e.target.value; save(); };
+$('#wpm').oninput = e => { S.settings.wpm = +e.target.value || 200; save(); updateStats(); };
+$('#wpp').oninput = e => { S.settings.wpp = +e.target.value || 300; save(); updateStats(); };
+$('#testAi').onclick = async e => {
+  $('#aiStatus').textContent = 'กำลังทดสอบ...';
+  const r = await aiRun('#aiIdeaOut', 'ตอบสั้น ๆ ว่า "พร้อมช่วยเขียนแล้ว"', { btn: e.target, maxTokens: 2000 });
+  $('#aiStatus').textContent = r && !r.startsWith('⚠️') ? '✅ เชื่อมต่อสำเร็จ' : '❌ ' + ($('#aiIdeaOut').textContent || 'ไม่สำเร็จ');
+  $('#aiIdeaOut').classList.remove('show');
+};
+$('#backup').onclick = () => { const copy = JSON.parse(JSON.stringify(S)); copy.settings.apiKey = ''; download('writer-backup-' + todayStr() + '.json', JSON.stringify(copy, null, 1), 'application/json'); };
+$('#restore').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result); if (!d.projects) throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+      if (!confirm(`นำเข้า ${d.projects.length} เรื่อง? (เรื่องที่มีอยู่จะยังอยู่ ไฟล์จะถูกเพิ่มเข้าไป)`)) return;
+      d.projects.forEach(p => { p.id = uid(); S.projects.push(p); });
+      save(true); renderAll(); toast('นำเข้าสำเร็จ');
+    } catch (err) { alert('นำเข้าไม่สำเร็จ: ' + err.message); }
+  };
+  r.readAsText(f, 'utf-8'); e.target.value = '';
+};
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+function renderAll() {
+  if (P().curCh >= P().chapters.length) P().curCh = 0;
+  renderProjects(); renderChapters(); loadChapter(); renderIdeas(); renderChars(); renderPlot(); renderSettings();
+}
+load();
+document.body.classList.toggle('dark', !!S.settings.dark);
+document.documentElement.style.setProperty('--edfs', S.settings.fs + 'px');
+$('#genreSel').innerHTML = Object.keys(GENRES).map(g => `<option>${g}</option>`).join('');
+rollIdea();
+renderAll();
+window.addEventListener('beforeunload', () => save(true));
+</script>
+</body>
+</html>
